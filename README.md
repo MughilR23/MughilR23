@@ -1,6 +1,6 @@
 - 👋 Hi, I’m @MughilR23
 - 👀 I’m interested in Embedded systems and IOT
-- 🌱 I’m pursuing my 3rd year Bachelor degree in ECE
+- 🌱 I’m pursuing my 4th year Bachelor degree in ECE
 - 👨‍💻 I’m looking to collaborate on embedded professionals
 - 📫 To reach me https://www.linkedin.com/in/mughil-r
 - 😄 Pronouns: he/him

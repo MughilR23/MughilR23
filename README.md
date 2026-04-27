@@ -1,4 +1,4 @@
-- 👋 Hi, I’m @MughilR23
+- 👋 Hi, I’m Mughil R
 - 👀 I’m interested in Embedded systems and IOT
 - 🌱 I’m pursuing my 4th year Bachelor degree in ECE
 - 👨‍💻 I’m looking to collaborate on embedded professionals

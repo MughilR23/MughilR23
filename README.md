@@ -1,225 +1,278 @@
-<!-- Put this file in a repo named exactly: MughilR23/MughilR23 (public). -->
-<!-- Create an "assets" folder in that repo and add the images listed at the bottom of this file. -->
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1315,100:00F0FF&height=180&section=header&text=Mughil%20R&fontColor=ffffff&fontSize=52&fontAlignY=38&desc=Embedded%20%26%20IoT%20Engineer&descAlignY=60&descSize=20" alt="banner" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1315,100:00F0FF&height=170&section=header&text=Mughil%20R&fontColor=ffffff&fontSize=50&fontAlignY=38&desc=Embedded%20%26%20IoT%20Systems%20Engineer&descAlignY=60&descSize=18" alt="banner" />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&pause=1200&color=00F0FF&center=true&vCenter=true&width=640&lines=Designing+PCBs+in+KiCad;Writing+firmware+for+STM32+%26+ESP32;Connecting+devices+to+the+cloud+with+MQTT;115200+baud+%C2%B7+ready+for+interview" alt="typing" />
+**Board design → firmware → device connectivity → cloud data**
 
-<br/>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-mughil--r-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/mughil-r/)
-[![Email](https://img.shields.io/badge/Email-mughilr23%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mughilr23@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-coming%20soon-00F0FF?style=for-the-badge&logo=githubpages&logoColor=black)](https://mughilr23.github.io)
-
-![Profile views](https://komarev.com/ghpvc/?username=MughilR23&label=Profile+views&color=00F0FF&style=flat-square)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-mughil--r-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/mughil-r/)
+[![Email](https://img.shields.io/badge/mughilr23%40gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:mughilr23@gmail.com)
+![Status](https://img.shields.io/badge/status-open%20to%20embedded%20%2F%20IoT%20roles-00F0FF?style=flat-square&labelColor=0B1315)
+![Location](https://img.shields.io/badge/Coimbatore%2C%20India-555?style=flat-square)
 
 </div>
 
 ---
 
-## 👋 About me
+## 01 · Engineering profile
 
-I'm an **Embedded & IoT engineer** based in Coimbatore, India. I work across the whole device stack: **board design → firmware → device-side connectivity → cloud data**.
+I build **connected hardware end to end**: the PCB, the firmware that runs on it, the transport that carries its data, and the cloud path that stores and serves that data. My focus is **reliability in the field**. That means boards that survive real installations, firmware that can be updated remotely, and telemetry that makes a failing device visible before a user reports it.
 
-- 🔧 Designed the controller board running in **29 deployed units**, with **20 more built, tested and ready to ship** to a university lab in Canada
-- 🧪 Hands-on with PCB bring-up and testing, mass chip flashing, and firmware updates over the air (OTA)
-- 🚧 Currently designing a **next-gen SMD controller (STM32G474 + ESP32-S3)** and a **20-channel LED / DC actuator driver**
-- 📚 Learning: deeper FreeRTOS, STM32 HAL/LL, CAN bus, and hands-on AWS IoT
-- 🎯 Looking for a full-time **Embedded / IoT Engineer** role
+| Layer | What I own | Typical tools |
+|---|---|---|
+| **Hardware** | Schematic capture, component selection, PCB layout, power design, protection, bring-up and test | KiCad, bench supply, multimeter, logic analyzer |
+| **Firmware** | Peripheral drivers, RTOS task design, sensor acquisition, protocol stacks, OTA | C/C++, STM32CubeIDE, Arduino IDE, FreeRTOS |
+| **Connectivity** | Wi-Fi, Ethernet, RS-485/Modbus, MQTT, device online/offline monitoring | ESP32-S3, W5500, THVD1426, MQTT |
+| **Cloud** | Device messaging, storage and querying, web dashboard delivery | AWS IoT Core, S3, DynamoDB, Athena, Cognito, CloudFront |
+| **Production** | Mass flashing, batch programming, board testing | STM32CubeProgrammer CLI, Python scripts |
 
----
-
-## 🧰 Tech stack
-
-**Firmware & MCUs**
-
-![STM32](https://img.shields.io/badge/STM32-03234B?style=flat-square&logo=stmicroelectronics&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32--S3-E7352C?style=flat-square&logo=espressif&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![FreeRTOS](https://img.shields.io/badge/FreeRTOS-3DDC84?style=flat-square&logoColor=black)
-![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat-square&logo=arduino&logoColor=white)
-![PlatformIO](https://img.shields.io/badge/PlatformIO-F5822A?style=flat-square&logo=platformio&logoColor=white)
-
-**Hardware & PCB**
-
-![KiCad](https://img.shields.io/badge/KiCad-314CB0?style=flat-square&logo=kicad&logoColor=white)
-![SMD](https://img.shields.io/badge/SMD%20%2F%20Through--hole-555?style=flat-square)
-![Power](https://img.shields.io/badge/Buck%20%2F%20MOSFET%20drivers-555?style=flat-square)
-
-**Protocols & connectivity**
-
-![MQTT](https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white)
-![Modbus](https://img.shields.io/badge/Modbus%20RTU%20%2F%20RS--485-555?style=flat-square)
-![I2C](https://img.shields.io/badge/I2C%20%7C%20SPI%20%7C%20UART-555?style=flat-square)
-![WiFi](https://img.shields.io/badge/Wi--Fi%20%7C%20Ethernet%20(W5500)-555?style=flat-square)
-![WebSocket](https://img.shields.io/badge/WebSocket-010101?style=flat-square&logo=socketdotio&logoColor=white)
-
-**Cloud & tools**
-
-![AWS](https://img.shields.io/badge/AWS%20IoT%20Core-FF9900?style=flat-square&logo=amazonaws&logoColor=white)
-![S3](https://img.shields.io/badge/S3%20%7C%20CloudFront%20%7C%20Cognito-FF9900?style=flat-square&logo=amazons3&logoColor=white)
-![DynamoDB](https://img.shields.io/badge/DynamoDB%20%7C%20Athena-4053D6?style=flat-square&logo=amazondynamodb&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+**Scale so far:** one controller board design, revised over time, running in **29 deployed units**, with **20 further units built, tested and ready to ship**. A next-generation SMD board is in design.
 
 ---
 
-## 🏗️ How I think about a connected device
+## 02 · Reference architecture
+
+The architecture I design to, from sensor to dashboard:
 
 ```mermaid
 flowchart LR
-    S[Sensors<br/>4-20mA · Modbus · I2C] --> M[STM32 / ESP32-S3<br/>FreeRTOS tasks]
-    M -->|MQTT over TLS| C[AWS IoT Core]
-    C --> D[(S3 · DynamoDB)]
-    D --> A[Athena queries]
-    C --> W[Web dashboard<br/>WebSocket · CloudFront]
-    W -->|commands| C
-    C -->|OTA / config| M
+    subgraph FIELD["Field / device"]
+        direction TB
+        SNS["Sensors<br/>4-20 mA · Modbus RTU · I2C"]
+        MCU["STM32<br/>real-time acquisition"]
+        GW["ESP32-S3<br/>connectivity gateway"]
+        SNS --> MCU
+        MCU -- "UART / framed data" --> GW
+    end
+
+    subgraph CLOUD["AWS"]
+        direction TB
+        IOT["IoT Core<br/>MQTT broker + policies"]
+        S3[("S3<br/>raw data")]
+        DDB[("DynamoDB<br/>latest state")]
+        ATH["Athena<br/>ad-hoc queries on S3"]
+        IOT --> S3
+        IOT --> DDB
+        S3 --> ATH
+    end
+
+    subgraph UI["Operator UI"]
+        direction TB
+        CF["CloudFront + S3<br/>static dashboard"]
+        COG["Cognito<br/>auth"]
+        CF --- COG
+    end
+
+    GW -- "MQTT over TLS" --> IOT
+    IOT -- "commands / OTA / config" --> GW
+    CF -- "WebSocket / MQTT" --> IOT
 ```
+
+**Design principles I apply**
+
+1. **Separate real-time from connectivity.** The MCU that reads sensors should not stall because Wi-Fi dropped.
+2. **Every device is observable.** Online/offline state and basic health are part of the design from day one.
+3. **Every device is updatable.** Without remote updates, each firmware bug becomes a site visit.
+4. **Fail safe in hardware, not only in software.** Protection paths should work even if the firmware crashes.
+5. **Design for production, not only for the bench.** Think about flashing 40 boards, not one.
 
 ---
 
-## 🚀 Featured projects
+## 03 · Firmware architecture
 
-<table>
-<tr>
-<td width="50%" valign="top">
+A typical acquisition-and-publish structure I use on STM32/ESP32 with FreeRTOS:
+
+```mermaid
+flowchart TD
+    ISR["Peripheral ISR / DMA<br/>ADC · UART · I2C"] -->|"notify"| ACQ
+    ACQ["Task: Sensor Acquisition<br/>sample · filter · validate"] -->|"queue"| PROC
+    PROC["Task: Processing<br/>scale · alarm limits · pack"] -->|"queue"| TX
+    TX["Task: Data Send<br/>MQTT / UART publish · retry"] --> NET(("Network"))
+    NET -->|"commands"| CMD["Task: Command Handler"]
+    CMD -->|"config / output state"| PROC
+    WD["Watchdog supervisor"] -. "monitors" .-> ACQ
+    WD -. "monitors" .-> TX
+```
+
+**Rules I design to**
+- ISRs stay short. They signal a task and do no heavy work.
+- Tasks communicate through **queues**, not shared globals.
+- Each task has one job and a clear failure behaviour.
+- A watchdog supervises the tasks that matter, so a stuck task becomes a reset instead of a silent hang.
+- Sensor values are validated (range and plausibility) before they are published.
+
+> Experience level: working knowledge of FreeRTOS task/queue design from a production project. I'm deepening this (priorities, stack sizing, timing analysis) and I note it honestly in interviews.
+
+---
+
+## 04 · Design decisions (ADR style)
+
+Short records of *why*, because decisions matter more than component lists.
+
+<details>
+<summary><b>ADR-01 · Auto-direction RS-485 transceiver (THVD1426)</b></summary>
+
+- **Context:** RS-485 normally needs a DE/RE control pin plus timing around it.
+- **Decision:** use a transceiver with automatic direction control, on a plain UART (ESP32-S3 IO16/IO17).
+- **Consequence:** one fewer GPIO and no direction-switching code, so fewer timing bugs. The cost is less control over bus turnaround, so I verify Modbus timing on the bench.
+</details>
+
+<details>
+<summary><b>ADR-02 · Buck regulator for 5 V → 3.3 V (AP63201) instead of a linear regulator</b></summary>
+
+- **Context:** the controller needs a 2 A 3.3 V rail from 5 V.
+- **Decision:** replace an AMS1117-style LDO with a synchronous buck.
+- **Consequence:** much less heat for the same current, which matters inside an enclosure. The trade-off is switching noise, so layout (loop area, feedback routing) matters.
+</details>
+
+<details>
+<summary><b>ADR-03 · Per-zone current telemetry with Kelvin shunts (INA226)</b></summary>
+
+- **Context:** a 24 V / 80 W LED system needs fault visibility, not only dimming.
+- **Decision:** six power zones, each with its own INA226 and a 4-terminal (Kelvin) shunt, plus per-strip fuses and TVS protection.
+- **Consequence:** the firmware can see which zone is drawing abnormal current, and Kelvin sensing keeps the reading accurate at small shunt values.
+</details>
+
+<details>
+<summary><b>ADR-04 · Hardware E-stop path independent of firmware</b></summary>
+
+- **Context:** if firmware hangs, outputs must still be able to shut off.
+- **Decision:** an E-stop header combined through a 74AHC1G32 OR gate into the output-enable line (OUT_EN).
+- **Consequence:** the shutdown works even when the MCU doesn't. The design must make sure the safe state is the default state.
+</details>
+
+<details>
+<summary><b>ADR-05 · Ethernet via W5500 module (not a bare chip)</b></summary>
+
+- **Context:** wired connectivity was needed alongside Wi-Fi, and the cellular option was dropped.
+- **Decision:** use a W5500 module on a 2×5 header, with Wi-Fi and Ethernet running behind a 4G router.
+- **Consequence:** faster bring-up and lower layout risk than a bare-chip design, at the cost of board area.
+</details>
+
+<details>
+<summary><b>ADR-06 · Through-hole v1 with module-based MCU → SMD v2</b></summary>
+
+- **Context:** the first board had to be built, debugged and deployed quickly.
+- **Decision:** v1 was through-hole and plugged in ready-made modules (such as a Black Pill). v2 moves to SMD, with an STM32G474 + ESP32-S3 architecture.
+- **Consequence:** v1 reached deployment fast, and v2 reduces cost and size and removes module dependence.
+</details>
+
+---
+
+## 05 · Selected projects
 
 ### 🧬 IoT Photobioreactor Controller
-Custom controller board for a photobioreactor, **deployed across 29 units**, with 20 more ready to ship.
 
-- Through-hole v1 using ready-made MCU modules, with an SMD successor in progress
-- Sensor acquisition and data publishing as separate **FreeRTOS tasks**
-- Device-side connectivity to the cloud over MQTT
+> **Constraint:** one control board had to run reliably across many installations.
+> **Decision:** I designed one controller board and revised it, then deployed the same design across units.
+> **Outcome:** **29 units deployed**, and **20 more built, tested and ready to ship** to a university lab in Canada.
 
 `STM32` `ESP32` `FreeRTOS` `MQTT` `KiCad`
 
-<!-- <img src="assets/photobioreactor-board.jpg" width="100%" alt="Photobioreactor controller board" /> -->
+<!-- IMAGE: assets/photobioreactor-board.jpg -->
 
-</td>
-<td width="50%" valign="top">
+### 💡 20-Channel 24 V LED Strip Controller *(in design)*
 
-### 📡 Real-Time IoT Device Dashboard
-Web dashboard where you enter a device ID and publish or subscribe to its MQTT topics through **AWS IoT Core**.
+A networked dimmer for 24 V / 80 W strips. It switches and dims 20 channels over MQTT.
 
-- Hosted on **S3 + CloudFront**, with **Cognito** users and IoT policies
-- Live WebSocket updates
-- Built with AI-assisted coding. I own the design and the integration.
+```mermaid
+flowchart LR
+    NET["Wi-Fi / Ethernet (W5500)<br/>RS-485"] --> ESP["ESP32-S3"]
+    ESP -- "I2C" --> PCA["2 × PCA9685<br/>PWM"]
+    PCA --> BUF["3 × 74AHCT541<br/>level buffers"]
+    BUF --> FET["20 × IRLZ44N<br/>MOSFET channels"]
+    FET --> Z["6 power zones<br/>INA226 + shunt + TVS + fuse"]
+    ESTOP["E-stop"] --> OR["74AHC1G32 OR"]
+    OR -- "OUT_EN" --> BUF
+    Z -- "I2C telemetry" --> ESP
+```
 
-`AWS IoT Core` `Cognito` `S3` `CloudFront` `WebSocket`
-
-<!-- <img src="assets/dashboard.png" width="100%" alt="IoT dashboard screenshot" /> -->
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 💡 20-Channel LED Strip Controller
-24 V / 80 W dimmer over MQTT. **ESP32-S3**, 2× PCA9685, 74AHCT541 buffers, IRLZ44N MOSFET channels.
-
-- 6 power zones, each with **INA226 current telemetry**, fuse and TVS protection
-- Hardware E-stop and shutdown path
-- W5500 Ethernet and RS-485 (THVD1426) alongside Wi-Fi
-- Status: schematic and review stage, layout next
-
+Status: schematic and review stage, with layout and firmware (MQTT) to follow.
 `KiCad 9` `ESP32-S3` `PCA9685` `INA226` `RS-485`
 
-<!-- <img src="assets/led-controller-schematic.png" width="100%" alt="LED controller schematic" /> -->
+<!-- IMAGE: assets/led-controller-schematic.png -->
 
-</td>
-<td width="50%" valign="top">
+### 🌫️ Sensor Aggregator (Modbus → ESP32 gateway)
 
-### 🌫️ Sensor Aggregator (Modbus ↔ ESP32 gateway)
-**STM32 Black Pill** firmware that collects water and air-quality sensor data over Modbus, adds 4-20 mA level sensing, and hands data to an ESP32 gateway.
-
+STM32 Black Pill firmware that collects **water-quality and air-quality** sensor data over Modbus, adds a **4-20 mA level input**, and passes the data to an ESP32 gateway for upload.
 `STM32` `Modbus RTU` `RS-485` `4-20mA` `ESP32`
 
-<!-- <img src="assets/sensor-aggregator.jpg" width="100%" alt="Sensor aggregator" /> -->
+### 📡 Real-Time Device Dashboard (AWS)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+A browser dashboard: enter a device ID, then publish and subscribe to that device's MQTT topics through **AWS IoT Core**. Delivered through **CloudFront** from S3, with **Cognito** handling users and policies. Built with AI-assisted coding, with me owning the design and integration.
+`AWS IoT Core` `Cognito` `S3` `CloudFront` `WebSocket`
 
-### 📶 ESP32 OTA Update Flow
-Over-the-air firmware updates on ESP32, with STM32 + ESP32 OTA planned next.
+### 🔄 OTA firmware updates
 
-`ESP32` `OTA` `MQTT` `AWS IoT`
-
-</td>
-<td width="50%" valign="top">
+OTA implemented on ESP32. STM32 + ESP32 coordinated OTA is planned as the next step.
 
 ### 🖥️ ModbusPoll Pro
-Browser-based Modbus Poll dashboard for RS-485 sensors. Python WebSocket backend (pymodbus) with an HTML frontend.
 
-`Python` `pymodbus` `WebSocket` `RS-485`
-
-</td>
-</tr>
-</table>
+A browser-based Modbus Poll tool for RS-485 sensors. It has a Python WebSocket backend (pymodbus) and an HTML frontend.
 
 ---
 
-## 🔬 Engineering notes (things I've actually debugged)
+## 06 · Production & test workflow
 
-<details>
-<summary><b>Driving a logic-level MOSFET through an inverting BJT stage</b></summary>
+Not only design work, but also getting boards out the door:
 
-A GPIO → PN2222A → IRLZ44N chain inverts the signal, so the firmware needs an `INVERT_OUTPUT` flag. I validated this on the bench with a single strip before scaling the design to 20 channels.
-</details>
-
-<details>
-<summary><b>RS-485 with auto-direction transceivers</b></summary>
-
-I chose the THVD1426 so the MCU doesn't have to control DE/RE, which frees a pin and simplifies the firmware. Modbus timing still needs checking on the bench.
-</details>
-
-<details>
-<summary><b>Per-zone current telemetry with Kelvin shunts</b></summary>
-
-INA226 per zone, with 4-terminal Kelvin shunts for accurate sensing, plus per-strip fuses and TVS protection for a hardware safety net.
-</details>
-
-> 💡 *Add one more note here each time you fix something interesting. It shows your thinking, and recruiters read this part.*
+- PCB bring-up and functional testing
+- STM32 flashing with **STM32CubeProgrammer**, including **CLI batch programming** for flashing many chips
+- Device online/offline monitoring
+- LED display / HD player configuration for installed systems
 
 ---
 
-## 📊 GitHub stats
+## 07 · Skills matrix
+
+| Area | Level | Notes |
+|---|---|---|
+| PCB design (KiCad) | **Strong** | Schematic to layout, power and protection design |
+| STM32 firmware | **Working** | CubeIDE, Cube Programmer, Black Pill and G4 family |
+| ESP32 firmware | **Working** | Wi-Fi, MQTT, OTA |
+| FreeRTOS | **Foundational** | Task/queue design in a production project, deepening |
+| Modbus / RS-485 | **Working** | Sensor polling, aggregator firmware |
+| MQTT | **Working** | Topic design, device and dashboard sides |
+| AWS IoT | **Conceptual → growing** | IoT Core, IAM, S3, DynamoDB, Athena, Cognito, CloudFront |
+| Python | **Working** | Tooling, batch flashing, Modbus backend |
+
+*I rate myself honestly. Better to be accurate than inflated.*
+
+---
+
+## 08 · Roadmap
+
+- [x] Controller board v1 designed and deployed (29 units)
+- [x] ESP32 OTA
+- [ ] Next-gen SMD controller (STM32G474 + ESP32-S3): schematic mostly done, layout next
+- [ ] 20-channel LED driver: review, layout, fabrication, firmware
+- [ ] STM32 + ESP32 coordinated OTA
+- [ ] Hands-on AWS IoT (fleet provisioning, device certificates)
+- [ ] Deeper RTOS: priorities, stack sizing, timing analysis
+- [ ] CAN bus and a proper oscilloscope-based debugging workflow
+
+---
+
+## 09 · Stats
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=MughilR23&show_icons=true&theme=transparent&title_color=00F0FF&icon_color=00F0FF&text_color=9aa5a8&hide_border=true" alt="stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MughilR23&layout=compact&theme=transparent&title_color=00F0FF&text_color=9aa5a8&hide_border=true" alt="top languages" />
-
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=MughilR23&theme=transparent&ring=00F0FF&fire=00F0FF&currStreakLabel=00F0FF&hide_border=true" alt="streak" />
+<img height="160" src="https://github-readme-stats.vercel.app/api?username=MughilR23&show_icons=true&theme=transparent&title_color=00F0FF&icon_color=00F0FF&text_color=9aa5a8&hide_border=true" alt="stats" />
+<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MughilR23&layout=compact&theme=transparent&title_color=00F0FF&text_color=9aa5a8&hide_border=true" alt="languages" />
 
 </div>
 
 ---
 
-## 🎯 What I'm looking for
+## 10 · Contact
 
-A **full-time Embedded / IoT Engineer** role where I can keep owning boards, firmware and device connectivity, and grow into more RTOS, STM32 and production-grade IoT work.
+Looking for a **full-time Embedded / IoT Engineer** role where I can own hardware, firmware and device connectivity.
 
-📫 **Reach me:** [mughilr23@gmail.com](mailto:mughilr23@gmail.com) · [LinkedIn](https://linkedin.com/in/mughil-r/)
+📫 [mughilr23@gmail.com](mailto:mughilr23@gmail.com) · [LinkedIn](https://linkedin.com/in/mughil-r/)
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F0FF,100:0B1315&height=100&section=footer" alt="footer" />
+`115200 baud · ready for interview`
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F0FF,100:0B1315&height=90&section=footer" alt="footer" />
 
 </div>
-
-<!--
-==================== IMAGES TO ADD (folder: assets/) ====================
-1. photobioreactor-board.jpg      -> photo of the real board (check company permission)
-2. dashboard.png                  -> screenshot of your IoT dashboard (hide device IDs / keys)
-3. led-controller-schematic.png   -> export from KiCad (File > Plot > PNG/SVG)
-4. sensor-aggregator.jpg          -> photo of the board on the bench
-Then remove the <!-- --> around the matching <img> line in each project card.
-Never commit AWS keys, endpoints with secrets, or client names.
-=========================================================================
--->

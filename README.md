@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1315,100:00F0FF&height=170&section=header&text=Mughil%20R&fontColor=ffffff&fontSize=50&fontAlignY=38&desc=Embedded%20%26%20IoT%20Systems%20Engineer&descAlignY=60&descSize=18" alt="banner" />
+<img src="assets/banner.svg" alt="Mughil R - Embedded and IoT Systems Engineer" width="100%" />
 
 **Board design → firmware → device connectivity → cloud data**
 
@@ -11,7 +11,7 @@
 
 </div>
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 01 · Engineering profile
 
@@ -27,7 +27,7 @@ I build **connected hardware end to end**: the PCB, the firmware that runs on it
 
 **Scale so far:** one controller board design, revised over time, running in **29 deployed units**, with **20 further units built, tested and ready to ship**. A next-generation SMD board is in design.
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 02 · Reference architecture
 
@@ -75,7 +75,7 @@ flowchart LR
 4. **Fail safe in hardware, not only in software.** Protection paths should work even if the firmware crashes.
 5. **Design for production, not only for the bench.** Think about flashing 40 boards, not one.
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 03 · Firmware architecture
 
@@ -102,7 +102,7 @@ flowchart TD
 
 > Experience level: working knowledge of FreeRTOS task/queue design from a production project. I'm deepening this (priorities, stack sizing, timing analysis) and I note it honestly in interviews.
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 04 · Design decisions (ADR style)
 
@@ -156,7 +156,7 @@ Short records of *why*, because decisions matter more than component lists.
 - **Consequence:** v1 reached deployment fast, and v2 reduces cost and size and removes module dependence.
 </details>
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 05 · Selected projects
 
@@ -209,7 +209,7 @@ OTA implemented on ESP32. STM32 + ESP32 coordinated OTA is planned as the next s
 
 A browser-based Modbus Poll tool for RS-485 sensors. It has a Python WebSocket backend (pymodbus) and an HTML frontend.
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 06 · Production & test workflow
 
@@ -220,7 +220,7 @@ Not only design work, but also getting boards out the door:
 - Device online/offline monitoring
 - LED display / HD player configuration for installed systems
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 07 · Skills matrix
 
@@ -237,7 +237,7 @@ Not only design work, but also getting boards out the door:
 
 *I rate myself honestly. Better to be accurate than inflated.*
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 08 · Roadmap
 
@@ -250,7 +250,7 @@ Not only design work, but also getting boards out the door:
 - [ ] Deeper RTOS: priorities, stack sizing, timing analysis
 - [ ] CAN bus and a proper oscilloscope-based debugging workflow
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 09 · Stats
 
@@ -261,7 +261,7 @@ Not only design work, but also getting boards out the door:
 
 </div>
 
----
+<img src="assets/divider.svg" alt="" width="100%" />
 
 ## 10 · Contact
 
@@ -273,6 +273,6 @@ Looking for a **full-time Embedded / IoT Engineer** role where I can own hardwar
 
 `115200 baud · ready for interview`
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00F0FF,100:0B1315&height=90&section=footer" alt="footer" />
+<img src="assets/divider.svg" alt="" width="100%" />
 
 </div>

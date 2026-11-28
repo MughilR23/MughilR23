@@ -3,7 +3,7 @@
 Embedded & IoT engineer. Coimbatore, India.
 I design the board, write the firmware and own the device-side connectivity.
 Looking for a full-time Embedded / IoT Engineer role.
-mughilr23@gmail.com  |  LinkedIn  |  GitHub
+[Email Me](mailto:mughilr23@gmail.com)  |  [LinkedIn](www.linkedin.com/in/mughil-r/)  |  [GitHub](https://github.com/MughilR23)
 </div>
 <img src="assets/section-profile.svg" width="100%" alt="Section 1: Engineering profile">
 I am an embedded engineer at Carbelim Pvt Ltd, a climate-tech company. I joined as an intern in Nov 2025 and became a trainee in May 2026. Before that I was a part-time embedded intern at Techuc Automation (Oct 2024 to Sep 2025). I hold a B.E. in ECE from SNS College of Technology, CGPA 8.84.

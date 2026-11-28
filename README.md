@@ -1,270 +1,247 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Mughil R - Embedded and IoT Systems Engineer" width="100%" />
+<img src="assets/banner.svg" width="100%" alt="Mughil R, Embedded and IoT Systems Engineer. Animated PCB banner with signals flowing into an MCU.">
 
-**Embedded & IoT Engineer · Coimbatore, India**
+**Embedded & IoT engineer. Coimbatore, India.**
 I design the board, write the firmware and own the device-side connectivity.
 Looking for a full-time Embedded / IoT Engineer role.
 
-[**Email Me**](mailto:mughilr23@gmail.com) &nbsp;|&nbsp; [**LinkedIn**](https://www.linkedin.com/in/mughil-r/) &nbsp;|&nbsp; [**GitHub**](https://github.com/MughilR23)
-
-<img src="assets/intro.svg" alt="Introduction: Mughil R, Embedded and IoT engineer. I design the board, write the firmware and own the device-side connectivity." width="100%" />
+[mughilr23@gmail.com](mailto:mughilr23@gmail.com) &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/mughil-r/) &nbsp;|&nbsp; [GitHub](https://github.com/MughilR23)
 
 </div>
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<img src="assets/section-profile.svg" width="100%" alt="Section 1: Engineering profile">
 
-## 01 · Engineering profile
+I am an embedded engineer at Carbelim Pvt Ltd, a climate-tech company. I joined as an intern in Nov 2025 and became a trainee in May 2026. Before that I was a part-time embedded intern at Techuc Automation (Oct 2024 to Sep 2025). I hold a B.E. in ECE from SNS College of Technology, CGPA 8.84.
 
-I build **connected hardware end to end**. I start with the schematic and the PCB, write the firmware that runs on it, and make the device talk reliably to the network and the cloud. Most of my work is on **embedded controllers for field equipment**: boards that sit next to real sensors, pumps, lights and power stages, and have to keep working without anyone standing next to them.
+My main work is a photobioreactor controller board. I designed the whole board. **29 units are deployed.** A separate batch of **20 units is built, tested and ready to ship** to Ontario Tech University, Canada. Those 20 are not deployed yet.
 
-What I care about most is **reliability in the field**. I prefer designs where a failing device is visible before a user reports it (online/offline monitoring and telemetry), where a firmware bug can be fixed remotely (OTA) instead of by a site visit, and where protection works in hardware even if the firmware has crashed.
+**Ownership, stated plainly.** Some of the embedded work was joint with a colleague. I own the board, the firmware and the device-side connectivity. The AWS cloud architecture was designed by another engineer. I understand it conceptually and can work on the storage and analysis side.
 
-At Carbelim (climate-tech) I designed the controller board of a photobioreactor system. The same board design, revised over time, **runs in 29 deployed units**, and **20 more units are built, tested and ready to ship** to a university lab in Canada. I am now designing its successor, an **SMD board built around an STM32G474 and an ESP32-S3**, and a **20-channel 24 V LED driver** with per-zone current telemetry.
+| Layer | What I do | Tools |
+| --- | --- | --- |
+| Hardware | Controller boards, power and protection, LED/MOSFET driving, RS-485 | KiCad |
+| Firmware | STM32 and ESP32 firmware, ESP32 OTA, one FreeRTOS project | Arduino IDE, STM32CubeIDE |
+| Connectivity | MQTT, Modbus, WebSocket, Wi-Fi and Ethernet | AWS IoT Core as the broker |
+| Cloud (conceptual) | Read and reason about the architecture, handle storage and analysis | S3, DynamoDB, Athena |
+| Production | Test, flash, batch-program and monitor units | STM32CubeProgrammer, CLI |
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="">
 
-## 02 · Skills
+<img src="assets/section-architecture.svg" width="100%" alt="Section 2: Reference architecture">
 
-| Area | Skills | Level |
-|---|---|---|
-| **PCB & hardware design** | Schematic capture, component selection, PCB layout (KiCad), power supply design (buck regulators), MOSFET load switching, current sensing (INA226, Kelvin shunts), TVS and fuse protection, hardware E-stop paths, board bring-up and testing | Strong |
-| **Microcontrollers** | STM32 (Black Pill, STM32G4 family), ESP32 / ESP32-S3 | Working |
-| **Firmware** | Embedded C/C++, STM32CubeIDE, Arduino IDE, peripheral drivers (I2C, SPI, UART, ADC), sensor acquisition, OTA updates (ESP32) | Working |
-| **RTOS** | FreeRTOS task and queue design (sensor acquisition and data-send tasks) | Foundational |
-| **Protocols & connectivity** | MQTT, Modbus RTU over RS-485, Wi-Fi, Ethernet (W5500), 4-20 mA current loop, device online/offline monitoring | Working |
-| **Cloud & data (AWS)** | IoT Core, IAM, S3, DynamoDB, Athena (storage, analysis and retrieval of device data) | Conceptual |
-| **Production & test** | STM32CubeProgrammer, CLI batch programming for mass flashing, PCB functional testing | Working |
-| **Tools** | KiCad, STM32CubeIDE, STM32CubeProgrammer, Arduino IDE, Python, Git | Working |
+<img src="assets/arch-device-to-cloud.svg" width="100%" alt="Device to cloud architecture. Sensors feed an STM32 Black Pill, which feeds an ESP32 gateway. The ESP32 talks MQTT to AWS IoT Core. IoT Core writes to DynamoDB and S3, Athena queries S3, and a WebSocket dashboard on S3 and CloudFront with Cognito publishes and subscribes through IoT Core.">
 
-<sub>Levels are my honest self-assessment: **Strong** = I do this independently end to end, **Working** = I use it in real projects, **Foundational** = used in one project and still deepening, **Conceptual** = understood and used lightly, not yet deep hands-on.</sub>
+Cyan flows go in (sensor reads, commands). Mint flows go out (telemetry). The white points are packets. The left zone is mine. The right zone was designed by another engineer.
 
-<img src="assets/divider.svg" alt="" width="100%" />
+**Design principles**
 
-## 03 · Reference architecture
+- **Keep the device simple and the link thin.** The STM32 reads sensors. The ESP32 owns connectivity. Each has one job.
+- **MQTT through IoT Core is the only path in or out.** The dashboard uses the same broker as the devices, so there is no second control channel.
+- **The dashboard is static.** It is hosted on S3 + CloudFront with a Cognito user and policies. It has no server of its own.
+- **Be honest about the dashboard.** I built it with AI help. It lets a user enter a device ID, then publish and subscribe to that device's MQTT topics.
+- **Open item:** [ADD: publish interval in seconds] and [ADD: topic naming scheme].
 
-How I structure a connected device, from sensor to stored data. My focus is the device side (everything left of the cloud box); the cloud pipeline is the standard AWS IoT path.
+<img src="assets/divider.svg" width="100%" alt="">
 
-```mermaid
-flowchart LR
-    subgraph FIELD["Field / device"]
-        direction TB
-        SNS["Sensors<br/>4-20 mA · Modbus RTU · I2C"]
-        MCU["STM32<br/>real-time acquisition"]
-        GW["ESP32-S3<br/>connectivity gateway"]
-        SNS --> MCU
-        MCU -- "UART / framed data" --> GW
-    end
+<img src="assets/section-firmware.svg" width="100%" alt="Section 3: Firmware architecture">
 
-    subgraph CLOUD["AWS"]
-        direction TB
-        IOT["IoT Core<br/>MQTT broker + policies"]
-        S3[("S3<br/>raw data")]
-        DDB[("DynamoDB<br/>latest state")]
-        ATH["Athena<br/>queries on S3 data"]
-        IOT --> S3
-        IOT --> DDB
-        S3 --> ATH
-    end
+<img src="assets/arch-firmware-tasks.svg" width="100%" alt="Firmware architecture. A sensor acquisition task writes into a queue. A data sending task reads the queue and publishes over MQTT. A FreeRTOS scheduler runs both tasks. ESP32 OTA is implemented. STM32 plus ESP32 OTA is planned.">
 
-    GW -- "MQTT over TLS" --> IOT
-    IOT -- "commands / OTA / config" --> GW
-```
+My FreeRTOS experience is slight. It comes from one project with two tasks: sensor acquisition and data sending. I also have light STM32CubeIDE experience and I use the Arduino IDE. The timeline above is an illustration of how the two tasks interleave. It is not a measurement.
 
-**Design principles I apply**
+**Design rules I follow**
 
-1. **Separate real-time work from connectivity.** The MCU that reads sensors should not stall because Wi-Fi dropped.
-2. **Every device is observable.** Online/offline state and basic health are designed in from day one.
-3. **Every device is updatable.** Without remote updates, each firmware bug becomes a site visit.
-4. **Fail safe in hardware, not only in software.** Protection paths must work even if the firmware crashes.
-5. **Design for production, not only for the bench.** Think about flashing 40 boards, not one.
+1. **One task, one job.** Acquisition does not know about the network. Sending does not know about the sensors.
+2. **A queue sits between them.** A slow link must not stall sampling.
+3. **OTA is a first-class path.** ESP32 OTA is implemented. STM32 + ESP32 OTA is planned.
+4. **Safety does not depend on firmware.** In the LED controller the E-stop is a hardware path (see ADR-002).
+5. **Open items:** [ADD: queue depth and item size], [ADD: task priorities and stack sizes], [ADD: OTA partition scheme].
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="">
 
-## 04 · Firmware architecture
+<img src="assets/section-decisions.svg" width="100%" alt="Section 4: Design decisions">
 
-The structure I use for acquisition-and-publish firmware on STM32/ESP32 with FreeRTOS:
-
-```mermaid
-flowchart TD
-    ISR["Peripheral ISR / DMA<br/>ADC · UART · I2C"] -->|"notify"| ACQ
-    ACQ["Task: Sensor Acquisition<br/>sample · filter · validate"] -->|"queue"| PROC
-    PROC["Task: Processing<br/>scale · alarm limits · pack"] -->|"queue"| TX
-    TX["Task: Data Send<br/>MQTT / UART publish · retry"] --> NET(("Network"))
-    NET -->|"commands"| CMD["Task: Command Handler"]
-    CMD -->|"config / output state"| PROC
-    WD["Watchdog supervisor"] -. "monitors" .-> ACQ
-    WD -. "monitors" .-> TX
-```
-
-**Rules I design to**
-- ISRs stay short. They signal a task and do no heavy work.
-- Tasks communicate through **queues**, not shared globals.
-- Each task has one job and a defined failure behaviour.
-- A watchdog supervises the tasks that matter, so a stuck task becomes a reset instead of a silent hang.
-- Sensor values are range-checked before they are published.
-
-> **Honest note:** my production FreeRTOS experience is one project with sensor-acquisition and data-send tasks. The rest of this diagram is the structure I design towards, and I am deepening priorities, stack sizing and timing analysis.
-
-<img src="assets/divider.svg" alt="" width="100%" />
-
-## 05 · Design decisions
-
-Short records of *why*, because the reasoning matters more than a list of parts.
+Each record states the context, the decision and the consequence. The consequence includes the cost.
 
 <details>
-<summary><b>ADR-01 · Auto-direction RS-485 transceiver (THVD1426)</b></summary>
+<summary><b>ADR-001.</b> Through-hole board v1 with plug-in modules</summary>
 
-- **Context:** RS-485 normally needs a DE/RE control pin and timing around it.
-- **Decision:** use a transceiver with automatic direction control on a plain UART (ESP32-S3 IO16/IO17).
-- **Consequence:** one fewer GPIO and no direction-switching code, so fewer timing bugs. The cost is less control over bus turnaround, so Modbus timing has to be verified on the bench.
+**Context.** The photobioreactor controller had to be built, tested and deployed in volume, with fast turnaround.
+**Decision.** Board v1 is through-hole and plugs in ready-made modules, such as a Black Pill, instead of placing a bare MCU.
+**Consequence.** Assembly and rework are easier, and a bad module can be swapped. The cost is board size and a higher parts cost per unit. One design was revised along the way. It is not forty different boards.
 </details>
 
 <details>
-<summary><b>ADR-02 · Buck regulator (AP63201) instead of an LDO for 5 V to 3.3 V</b></summary>
+<summary><b>ADR-002.</b> Hardware E-stop through an OR gate into OUT_EN</summary>
 
-- **Context:** the controller needs a 2 A 3.3 V rail from 5 V.
-- **Decision:** replace an AMS1117-style linear regulator with a buck converter.
-- **Consequence:** far less heat for the same current, which matters inside an enclosure. The trade-off is switching noise, so layout (loop area, feedback routing) matters.
+**Context.** The LED controller switches 24 V / 80 W strips. A firmware hang must not keep outputs on.
+**Decision.** The E-stop goes through a 74AHC1G32 OR gate into OUT_EN, which drives the output enable of the 74AHCT541 buffers.
+**Consequence.** Outputs can be disabled with no firmware involved. The cost is one more part and one more net to verify at test. [CONFIRM: what the second OR input is.]
 </details>
 
 <details>
-<summary><b>ADR-03 · Per-zone current telemetry with Kelvin shunts (INA226)</b></summary>
+<summary><b>ADR-003.</b> Wi-Fi + Ethernet behind a 4G router, no on-board cellular</summary>
 
-- **Context:** a 24 V / 80 W LED system needs fault visibility, not only dimming.
-- **Decision:** six power zones of four strips, each zone with its own INA226 and a 4-terminal (Kelvin) shunt, plus per-strip fuses and TVS protection.
-- **Consequence:** firmware can see which zone draws abnormal current, and Kelvin sensing keeps readings accurate at small shunt values.
+**Context.** The LED controller needs an uplink. An earlier plan had cellular on the board.
+**Decision.** I dropped cellular. The board has Wi-Fi (ESP32-S3) and a W5500 Ethernet module on a 2x5 header. A 4G router provides the uplink where needed.
+**Consequence.** The board is simpler and has no modem to certify or provision. The cost is an extra box on site when there is no wired network.
 </details>
 
 <details>
-<summary><b>ADR-04 · Hardware E-stop path independent of firmware</b></summary>
+<summary><b>ADR-004.</b> AP63201 buck instead of the AMS1117</summary>
 
-- **Context:** if firmware hangs, the outputs must still be able to shut off.
-- **Decision:** an E-stop header combined through a 74AHC1G32 OR gate into the output-enable line (OUT_EN).
-- **Consequence:** shutdown works even when the MCU does not. The design must make sure the safe state is also the default state.
+**Context.** The 3.3 V rail is fed from 5 V and has to supply up to 2 A.
+**Decision.** I use an AP63201 buck converter in place of the AMS1117 linear regulator.
+**Consequence.** A linear regulator turns the whole 5 V to 3.3 V drop into heat, and that grows with load current. A buck converter removes that. The cost is switching noise and a layout that has to be done carefully.
 </details>
 
 <details>
-<summary><b>ADR-05 · Ethernet via a W5500 module, Wi-Fi alongside, no cellular</b></summary>
+<summary><b>ADR-005.</b> RS-485 with an auto-direction transceiver</summary>
 
-- **Context:** the controller needs wired connectivity next to Wi-Fi, and I considered adding a cellular modem.
-- **Decision:** use a W5500 module on a 2x5 header and skip the cellular module. Sites that need mobile data use a 4G router.
-- **Consequence:** faster bring-up and lower layout risk than a bare-chip Ethernet design, at the cost of some board area. The board stays simpler and cheaper.
+**Context.** The board talks Modbus over RS-485 on IO16/IO17.
+**Decision.** I use a THVD1426, which switches direction automatically.
+**Consequence.** No GPIO or firmware timing is spent on driver-enable. The cost is less control over the turnaround timing.
 </details>
 
 <details>
-<summary><b>ADR-06 · Through-hole v1 on ready-made modules, then SMD v2</b></summary>
+<summary><b>ADR-006.</b> Per-zone current sensing with a Kelvin shunt</summary>
 
-- **Context:** the first board had to be built, debugged and deployed quickly.
-- **Decision:** v1 is through-hole and plugs in ready-made modules (for example a Black Pill). v2 moves to SMD with an STM32G474 + ESP32-S3 architecture.
-- **Consequence:** v1 reached deployment fast. v2 reduces cost and size and removes the dependence on modules.
+**Context.** Six power zones share the 24 V supply. A fault in one zone has to be visible and contained.
+**Decision.** Each zone gets an INA226, a 4-terminal Kelvin shunt, a TVS and fuses.
+**Consequence.** I can read current per zone and the shunt reading is not skewed by trace resistance. The cost is board area and more parts per zone. [CONFIRM: 6 zones against 20 channels, see the open list.]
 </details>
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<details>
+<summary><b>ADR-007.</b> Split the next version into STM32G474 + ESP32-S3</summary>
 
-## 06 · Selected projects
+**Context.** The next photobioreactor version moves to SMD.
+**Decision.** An STM32G474 handles control and I/O. An ESP32-S3 handles connectivity.
+**Consequence.** Each chip does what it is good at. The cost is two firmware images and an update path for both, which is why STM32 + ESP32 OTA is on the roadmap. Schematic is mostly done and layout is pending.
+</details>
 
-### IoT Photobioreactor Controller
+<details>
+<summary><b>ADR-008.</b> A static dashboard on S3 + CloudFront with Cognito</summary>
 
-> **Constraint:** one control board had to run reliably across many installations.
-> **Decision:** I designed a single controller board, revised it as problems showed up, and deployed the same design everywhere. v1 is through-hole, built around ready-made MCU modules, so it could be built and debugged quickly.
-> **Outcome:** **29 units deployed** and in use. **20 more units built, tested and ready to ship** to a university lab in Canada.
+**Context.** I needed a way to publish and subscribe to a device's MQTT topics from a browser.
+**Decision.** A static page on S3 + CloudFront talks WebSocket MQTT to AWS IoT Core. A Cognito user and policies control access.
+**Consequence.** There is no server to run. The cost is that access control lives in IoT policies that I only know conceptually, and the code was written with AI help, so it needs a careful review before wider use.
+</details>
 
-The board reads sensors, drives the process hardware and reports to the cloud over MQTT, with device online/offline monitoring and OTA update support. Embedded work was shared with a colleague. I own the board design, the firmware on it and the device-side connectivity.
+<img src="assets/divider.svg" width="100%" alt="">
 
-`STM32` `ESP32` `FreeRTOS` `MQTT` `KiCad`
+<img src="assets/section-projects.svg" width="100%" alt="Section 5: Selected projects">
 
-<!-- IMAGE: assets/photobioreactor-board.jpg -->
+<table>
+<tr>
+<td width="50%"><img src="assets/card-photobioreactor.svg" alt="Project card: Photobioreactor controller. 29 units deployed. 20 more built, tested and ready to ship to Ontario Tech University, Canada."></td>
+<td width="50%"><img src="assets/card-led-controller.svg" alt="Project card: 20-channel LED controller, in design. ESP32-S3, two PCA9685, hardware E-stop, six power zones."></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/card-sensor-aggregator.svg" alt="Project card: Sensor aggregator. STM32 Black Pill firmware for water and air quality over Modbus with an ESP32 gateway."></td>
+<td width="50%"><img src="assets/card-mqtt-dashboard.svg" alt="Project card: Real-time MQTT dashboard on S3 and CloudFront with Cognito."></td>
+</tr>
+<tr>
+<td width="50%"><img src="assets/card-modbuspoll-pro.svg" alt="Project card: ModbusPoll Pro, a browser-based Modbus poll tool with a Python WebSocket backend."></td>
+<td width="50%" valign="top">
 
-### 20-Channel 24 V LED Strip Controller *(in design)*
+**Also:** KiCad PCB layout work on `PRO15_SENSOR_CONVERTER`.
 
-A networked dimmer for 24 V / 80 W LED strips. It switches and dims 20 channels over MQTT, and watches the power stage with per-zone current sensing and a hardware shutdown path. A single-strip bench test of the drive stage (GPIO → PN2222A → IRLZ44N, with `INVERT_OUTPUT` set in firmware) works as intended, and the full schematic is now in design review.
+Board photos and schematics are not published here. [ADD: image placeholder, a clean render or bench photo with no client branding]
 
-```mermaid
-flowchart LR
-    NET["Wi-Fi / Ethernet (W5500)<br/>RS-485"] --> ESP["ESP32-S3"]
-    ESP -- "I2C" --> PCA["2 × PCA9685<br/>PWM"]
-    PCA --> BUF["3 × 74AHCT541<br/>level buffers"]
-    BUF --> FET["20 × IRLZ44N<br/>MOSFET channels"]
-    FET --> Z["6 power zones<br/>INA226 + shunt + TVS + fuse"]
-    ESTOP["E-stop"] --> OR["74AHC1G32 OR"]
-    OR -- "OUT_EN" --> BUF
-    Z -- "I2C telemetry" --> ESP
-```
+</td>
+</tr>
+</table>
 
-Status: schematic and review stage. PCB layout and MQTT firmware come next.
-`KiCad 9` `ESP32-S3` `PCA9685` `INA226` `RS-485`
-
-<!-- IMAGE: assets/led-controller-schematic.png -->
-
-### Sensor Aggregator (Modbus → ESP32 gateway)
-
-STM32 Black Pill firmware that collects **water-quality and air-quality** sensor data over Modbus RTU, and passes it to an ESP32 gateway for upload. I am adding a **4-20 mA water-level input** to the same board.
-`STM32` `Modbus RTU` `RS-485` `4-20mA` `ESP32`
-
-### Next-generation controller (STM32G474 + ESP32-S3, SMD)
-
-The successor to the photobioreactor board: an SMD design with an STM32G474 for real-time work and an ESP32-S3 for connectivity. The schematic is mostly done and PCB layout is next. Planned: coordinated **STM32 + ESP32 OTA** (ESP32 OTA is already implemented).
-`STM32G474` `ESP32-S3` `KiCad` `OTA`
-
-<img src="assets/divider.svg" alt="" width="100%" />
-
-## 07 · Production & test workflow
-
-Designing the board is half the job. The other half is getting many of them working:
-
-- PCB bring-up and functional testing of every board before it ships
-- STM32 flashing with **STM32CubeProgrammer**, including **CLI batch programming** so many chips can be flashed in one go
-- Device online/offline monitoring once units are in the field
-- LED display / HD player configuration for installed systems
-
-<img src="assets/divider.svg" alt="" width="100%" />
-
-## 08 · Experience & education
+### Photobioreactor controller: constraint, decision, outcome
 
 | | |
-|---|---|
-| **Carbelim Pvt Ltd**, Coimbatore (climate-tech)<br/>Embedded & IoT Trainee, May 2026 to present | Controller board design and revisions, firmware, device-side connectivity, OTA, board testing and production flashing |
-| **Carbelim Pvt Ltd**<br/>Embedded & IoT Intern, Nov 2025 to May 2026 | Began on the photobioreactor controller programme that grew into the 29-unit deployment |
-| **Techuc Automation**<br/>Part-time Embedded Intern, Oct 2024 to Sep 2025 | Embedded development alongside studies |
-| **SNS College of Technology**<br/>B.E. Electronics & Communication Engineering | CGPA 8.84 |
+| --- | --- |
+| **Constraint** | Units are built in volume and run in the field. The board must be easy to build, test and rework. [ADD: what the controller regulates] |
+| **Decision** | I designed the whole board as through-hole v1 with plug-in modules such as a Black Pill. One design was revised. |
+| **Outcome** | **29 units deployed.** **20 more units built, tested and ready to ship** to Ontario Tech University, Canada. They are not deployed. The next version is SMD (STM32G474 + ESP32-S3), with the schematic mostly done and layout pending. |
 
-<img src="assets/divider.svg" alt="" width="100%" />
+### 20-channel LED strip controller (in design)
 
-## 09 · Roadmap
+<img src="assets/arch-led-controller.svg" width="100%" alt="Block diagram of the 20 channel LED controller: ESP32-S3, two PCA9685, three 74AHCT541 buffers, twenty IRLZ44N MOSFETs, six power zones with INA226, hardware E-stop through an OR gate, W5500 Ethernet, RS-485 and NTC inputs.">
 
-- [x] Controller board v1 designed and deployed (29 units)
+Parts: ESP32-S3-WROOM-1, 2x PCA9685, 3x 74AHCT541, 20x IRLZ44N, per-zone INA226 with a 4-terminal Kelvin shunt, TVS and fuses, a 74AHC1G32 for the E-stop path, a W5500 Ethernet module, a THVD1426 on IO16/IO17, an AP63201 buck for 3.3 V at 2 A, and two NTC inputs.
+
+A single-strip bench test of GPIO4 > PN2222A > IRLZ44N works with `INVERT_OUTPUT` set to true. Status: schematic and review. Layout and MQTT firmware follow.
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<img src="assets/section-production.svg" width="100%" alt="Section 6: Production and test workflow">
+
+<img src="assets/arch-production-flow.svg" width="100%" alt="Production workflow: PCB test, STM32 flashing with CubeProgrammer, CLI batch flashing, online and offline monitoring, LED display and HD player configuration.">
+
+| Step | What I do |
+| --- | --- |
+| PCB testing | Test boards before they ship. [ADD: the checks you run] |
+| Flashing | STM32 flashing with STM32CubeProgrammer |
+| Batch programming | CLI batch programming for mass flashing. [ADD: time per unit or per batch] |
+| Monitoring | Device online / offline monitoring |
+| Display setup | LED display and HD player configuration |
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<img src="assets/section-skills.svg" width="100%" alt="Section 7: Skills matrix">
+
+<img src="assets/skills.svg" width="100%" alt="Skills matrix in five layers with a level on each skill: Strong, Working, Foundational or Conceptual.">
+
+| Area | Skill | Level |
+| --- | --- | --- |
+| Hardware | Schematic and PCB design (KiCad) | Strong |
+| Hardware | Power stage, protection, MOSFET driving, RS-485 | Working |
+| Firmware | Arduino IDE / ESP32, ESP32 OTA | Working |
+| Firmware | STM32CubeIDE, FreeRTOS (one project) | Foundational |
+| Connectivity | MQTT, Modbus, WebSocket | Working |
+| Connectivity | Wi-Fi + Ethernet (W5500, in design) | Foundational |
+| Cloud | DynamoDB, S3, Athena (storage and analysis side) | Foundational |
+| Cloud | AWS IoT Core, IAM, Cognito, CloudFront | Conceptual |
+| Production | PCB testing, STM32 flashing, CLI batch programming | Strong |
+| Production | Online / offline monitoring, LED display / HD player setup | Working |
+
+<img src="assets/divider.svg" width="100%" alt="">
+
+<img src="assets/section-roadmap.svg" width="100%" alt="Section 8: Roadmap">
+
+- [x] Photobioreactor controller board v1, 29 units deployed
 - [x] ESP32 OTA
-- [ ] Next-gen SMD controller (STM32G474 + ESP32-S3): schematic mostly done, layout next
-- [ ] 20-channel LED driver: review, layout, fabrication, firmware
-- [ ] STM32 + ESP32 coordinated OTA
-- [ ] Hands-on AWS IoT (fleet provisioning, device certificates)
-- [ ] Deeper RTOS: priorities, stack sizing, timing analysis
-- [ ] CAN bus and an oscilloscope-based debugging workflow
+- [x] Real-time MQTT dashboard (AI-assisted)
+- [ ] 4-20 mA water-level input on the sensor aggregator
+- [ ] LED controller: layout, then MQTT firmware
+- [ ] Photobioreactor v2 (SMD, STM32G474 + ESP32-S3): finish schematic, then layout
+- [ ] STM32 + ESP32 OTA
+- [ ] Learn CAN
+- [ ] Build a scope-based debug workflow
+- [ ] Deeper hands-on time with AWS IoT Core and IAM
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="">
 
-## 10 · Stats
+<img src="assets/section-stats.svg" width="100%" alt="Section 9: GitHub stats">
 
 <div align="center">
 
-<img height="160" src="https://github-readme-stats.vercel.app/api?username=MughilR23&show_icons=true&theme=transparent&title_color=00F0FF&icon_color=00F0FF&text_color=9aa5a8&hide_border=true" alt="GitHub stats" />
-<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MughilR23&layout=compact&theme=transparent&title_color=00F0FF&text_color=9aa5a8&hide_border=true" alt="Top languages" />
+<img height="170" alt="GitHub stats for MughilR23" src="https://github-readme-stats.vercel.app/api?username=MughilR23&amp;show_icons=true&amp;hide_border=false&amp;bg_color=0B1315&amp;title_color=00F0FF&amp;text_color=9FB8BD&amp;icon_color=7CFFB2&amp;border_color=17353b">
+<img height="170" alt="Top languages for MughilR23" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MughilR23&amp;layout=compact&amp;hide_border=false&amp;bg_color=0B1315&amp;title_color=00F0FF&amp;text_color=9FB8BD&amp;border_color=17353b">
 
 </div>
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<img src="assets/divider.svg" width="100%" alt="">
 
-## 11 · Contact
+<img src="assets/section-contact.svg" width="100%" alt="Section 10: Contact">
 
-I am looking for a **full-time Embedded / IoT Engineer** role where I can keep owning hardware, firmware and device connectivity.
+I am looking for a full-time Embedded / IoT Engineer role.
 
-[**Email Me**](mailto:mughilr23@gmail.com) &nbsp;|&nbsp; [**LinkedIn**](https://www.linkedin.com/in/mughil-r/) &nbsp;|&nbsp; [**GitHub**](https://github.com/MughilR23)
+- Email: [mughilr23@gmail.com](mailto:mughilr23@gmail.com)
+- LinkedIn: [linkedin.com/in/mughil-r](https://linkedin.com/in/mughil-r/)
+- GitHub: [MughilR23](https://github.com/MughilR23)
 
 <div align="center">
 
-`115200 baud · ready for interview`
+<img src="assets/divider.svg" width="100%" alt="">
 
-<img src="assets/divider.svg" alt="" width="100%" />
+<sub>Built on a PCB. Every animated line in this page is a trace.</sub>
 
 </div>

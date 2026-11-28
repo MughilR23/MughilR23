@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="Production workflow: PCB test, STM32 flashing with CubeProgrammer, CLI batch flashing, online and offline monitoring, LED display and HD player configuration.">
+<title>Production and test workflow</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<path id="f0" d="M211 128 H263" fill="none" pathLength="100"/>
+<path id="f1" d="M453 128 H505" fill="none" pathLength="100"/>
+<path id="f2" d="M695 128 H747" fill="none" pathLength="100"/>
+<path id="f3" d="M937 128 H989" fill="none" pathLength="100"/>
+</defs>
+<rect width="1200" height="250" fill="url(#bg)"/>
+<rect width="1200" height="250" fill="url(#dots)"/>
+<ellipse cx="600" cy="125" rx="520" ry="120" fill="url(#halo)"/>
+<rect class="mv" width="1200" height="250" fill="url(#dotsm)"/>
+<path d="M24 232 h28" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/><path d="M214 232 h28" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"/><circle cx="424" cy="232" r="3" fill="#ffffff"/><circle cx="424" cy="232" r="8" fill="#ffffff" fill-opacity="0.15"/>
+<use href="#f0" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#f1" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#f2" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#f3" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="21" y="90" width="190" height="76" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="26" y="95" width="180" height="66" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="32" cy="101" r="2" fill="#00F0FF"/>
+<rect x="263" y="90" width="190" height="76" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="268" y="95" width="180" height="66" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="274" cy="101" r="2" fill="#00F0FF"/>
+<rect x="505" y="90" width="190" height="76" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="510" y="95" width="180" height="66" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="516" cy="101" r="2" fill="#00F0FF"/>
+<rect x="747" y="90" width="190" height="76" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="752" y="95" width="180" height="66" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="758" cy="101" r="2" fill="#00F0FF"/>
+<rect x="989" y="90" width="190" height="76" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="994" y="95" width="180" height="66" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="1000" cy="101" r="2" fill="#00F0FF"/>
+<use class="mv" href="#f0" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f0" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.97s" begin="-0.0s" repeatCount="indefinite"><mpath href="#f0"/></animateMotion></g>
+<use class="mv" href="#f1" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.5s" begin="-0.5s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f1" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.5s" begin="-0.5s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="3.38s" begin="-0.5s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></g>
+<use class="mv" href="#f2" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.8000000000000003s" begin="-1.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f2" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.8000000000000003s" begin="-1.0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="3.78s" begin="-1.0s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></g>
+<use class="mv" href="#f3" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.1s" begin="-1.5s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f3" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.1s" begin="-1.5s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="4.19s" begin="-1.5s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="24" y="26" font-size="10" fill="#6f9ba2">PRODUCTION  /  TEST + FLASH + MONITOR</text>
+<text x="60" y="235.5" font-size="10" fill="#6f9ba2">inbound / command</text>
+<text x="250" y="235.5" font-size="10" fill="#6f9ba2">outbound / telemetry</text>
+<text x="438" y="235.5" font-size="10" fill="#6f9ba2">data packet</text>
+<text x="39" y="114" font-size="12" fill="#ffffff" font-weight="700">PCB test</text>
+<text x="39" y="130" font-size="10" fill="#8aa6ac">per-board checks</text>
+<text x="281" y="114" font-size="12" fill="#ffffff" font-weight="700">STM32 flash</text>
+<text x="281" y="130" font-size="10" fill="#8aa6ac">STM32CubeProgrammer</text>
+<text x="523" y="114" font-size="12" fill="#ffffff" font-weight="700">Batch flash</text>
+<text x="523" y="130" font-size="10" fill="#8aa6ac">CLI, mass flashing</text>
+<text x="765" y="114" font-size="12" fill="#ffffff" font-weight="700">Monitor</text>
+<text x="765" y="130" font-size="10" fill="#8aa6ac">online / offline</text>
+<text x="1007" y="114" font-size="12" fill="#ffffff" font-weight="700">Display setup</text>
+<text x="1007" y="130" font-size="10" fill="#8aa6ac">LED + HD player</text>
+</g>
+<circle cx="197" cy="102" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.3s" begin="-0.0s" repeatCount="indefinite"/></circle>
+<circle cx="439" cy="102" r="3.2" fill="#00F0FF"><animate attributeName="opacity" values="1;0.2;1" dur="1.7s" begin="-0.4s" repeatCount="indefinite"/></circle>
+<circle cx="681" cy="102" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="2.1s" begin="-0.8s" repeatCount="indefinite"/></circle>
+<circle cx="923" cy="102" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="2.5s" begin="-1.2000000000000002s" repeatCount="indefinite"/></circle>
+<circle cx="1165" cy="102" r="3.2" fill="#00F0FF"><animate attributeName="opacity" values="1;0.2;1" dur="2.9s" begin="-1.6s" repeatCount="indefinite"/></circle>
+<rect class="mv" x="-300" y="0" width="300" height="250" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="1500 0" dur="10s" repeatCount="indefinite"/></rect>
+</svg>

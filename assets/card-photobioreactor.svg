@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 260" width="580" height="260" role="img" aria-label="Project card: Photobioreactor controller. I designed the whole controller board. Board v1 is through-hole and plugs in ready-made modules.">
+<title>Photobioreactor controller</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<path id="gl0" d="M462 76 H484" fill="none" pathLength="100"/>
+<path id="gr0" d="M540 76 H562" fill="none" pathLength="100"/>
+<path id="gl1" d="M462 86 H484" fill="none" pathLength="100"/>
+<path id="gr1" d="M540 86 H562" fill="none" pathLength="100"/>
+<path id="gl2" d="M462 96 H484" fill="none" pathLength="100"/>
+<path id="gr2" d="M540 96 H562" fill="none" pathLength="100"/>
+<clipPath id="wc1"><rect x="10" y="246" width="560" height="14"/></clipPath>
+</defs>
+<rect width="580" height="260" fill="url(#bg)"/>
+<rect width="580" height="260" fill="url(#dots)"/>
+<ellipse cx="430" cy="90" rx="220" ry="110" fill="url(#halo)"/>
+<rect class="mv" width="580" height="260" fill="url(#dotsm)"/>
+<rect x="1" y="1" width="578" height="258" rx="10" fill="none" stroke="#1f6a73" stroke-width="1.5"/>
+<use href="#gl0" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#gr0" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#gl1" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#gr1" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#gl2" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#gr2" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="28" cy="138" r="3.5" fill="#7CFFB2"/>
+<circle cx="28" cy="162" r="3.5" fill="#FFB347"/>
+<rect x="22" y="186" width="84" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="114.0" y="186" width="117" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="484" y="73.5" width="9" height="5" fill="#2b8c96"/>
+<rect x="484" y="83.5" width="9" height="5" fill="#2b8c96"/>
+<rect x="484" y="93.5" width="9" height="5" fill="#2b8c96"/>
+<rect x="531" y="73.5" width="9" height="5" fill="#2b8c96"/>
+<rect x="531" y="83.5" width="9" height="5" fill="#2b8c96"/>
+<rect x="531" y="93.5" width="9" height="5" fill="#2b8c96"/>
+<rect x="499.5" y="58" width="5" height="9" fill="#2b8c96"/>
+<rect x="509.5" y="58" width="5" height="9" fill="#2b8c96"/>
+<rect x="519.5" y="58" width="5" height="9" fill="#2b8c96"/>
+<rect x="499.5" y="105" width="5" height="9" fill="#2b8c96"/>
+<rect x="509.5" y="105" width="5" height="9" fill="#2b8c96"/>
+<rect x="519.5" y="105" width="5" height="9" fill="#2b8c96"/>
+<rect x="492" y="66" width="40" height="40" rx="8" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.75" stroke-width="1.2" filter="url(#shadow)"/>
+<rect x="498" y="72" width="28" height="28" rx="5" fill="none" stroke="#1f6a73" stroke-opacity="0.6" stroke-dasharray="3 5"/>
+<circle cx="510" cy="84" r="3" fill="#00F0FF"/>
+<use class="mv" href="#gl0" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gl0" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gr0" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gr0" stroke="#7CFFB2" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="2.0s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gl1" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.5s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gl1" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.5s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gr1" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gr1" stroke="#7CFFB2" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gl2" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.6s" begin="-1.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gl2" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.6s" begin="-1.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gr2" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="2.8s" begin="-1.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gr2" stroke="#7CFFB2" stroke-width="2" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="2.8s" begin="-1.2s" repeatCount="indefinite"/></use>
+<g class="mv" clip-path="url(#wc1)"><path fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="1.2" d="M-14 250 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12"><animateTransform attributeName="transform" type="translate" from="0 0" to="24 0" dur="2.0s" repeatCount="indefinite"/></path></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="22" y="30" font-size="9" fill="#6f9ba2">CONTROLLER BOARD  /  PRODUCTION</text>
+<text x="558" y="31" font-size="11" fill="#7CFFB2" text-anchor="end" font-weight="700">Deployed</text>
+<text x="22" y="64" font-size="18" fill="#ffffff" font-weight="700">Photobioreactor controller</text>
+<text x="22" y="90" font-size="11.5" fill="#b4c8cc">I designed the whole controller board. Board v1</text>
+<text x="22" y="107" font-size="11.5" fill="#b4c8cc">is through-hole and plugs in ready-made modules.</text>
+<text x="42" y="142" font-size="12" fill="#7CFFB2" font-weight="700">29 units deployed</text>
+<text x="42" y="166" font-size="12" fill="#FFB347" font-weight="700">20 more ready to ship: Ontario Tech, Canada</text>
+<text x="31" y="202" font-size="11" fill="#d6ecef">Black Pill</text>
+<text x="123.0" y="202" font-size="11" fill="#d6ecef">through-hole v1</text>
+<text x="22" y="240" font-size="9.5" fill="#6f9ba2">next version: SMD, STM32G474 + ESP32-S3, layout pending</text>
+</g>
+<circle cx="493.2" cy="28" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="-0s" repeatCount="indefinite"/></circle>
+<rect class="mv" x="-200" y="0" width="200" height="260" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="780 0" dur="9s" repeatCount="indefinite"/></rect>
+</svg>

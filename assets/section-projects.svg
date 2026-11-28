@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 64" width="1200" height="64" role="img" aria-label="Section 5: Selected projects">
+<title>Selected projects</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<clipPath id="wc1"><rect x="0" y="52" width="1200" height="14"/></clipPath>
+<path id="tr" d="M540 32 H628 L642 18 H888 L912 44 H1120" fill="none" pathLength="100"/>
+</defs>
+<rect width="1200" height="64" fill="url(#bg)"/>
+<rect width="1200" height="64" fill="url(#dots)"/>
+<rect class="mv" width="1200" height="64" fill="url(#dotsm)"/>
+<use href="#tr" stroke="#0f3a40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="14" y="10" width="58" height="44" rx="6" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<circle cx="21" cy="17" r="2" fill="#1f6a73"/><circle cx="65" cy="17" r="2" fill="#1f6a73"/><circle cx="21" cy="47" r="2" fill="#1f6a73"/><circle cx="65" cy="47" r="2" fill="#1f6a73"/>
+<use href="#v" x="642" y="18"/>
+<use href="#v" x="888" y="18"/>
+<rect x="1132" y="22" width="46" height="26" rx="3" fill="#10262a" stroke="#1f6a73"/><rect x="1145" y="14" width="20" height="9" fill="#2b8c96"/><rect x="1136" y="47" width="7" height="8" fill="#2b8c96"/><rect x="1150" y="47" width="7" height="8" fill="#2b8c96"/><rect x="1164" y="47" width="7" height="8" fill="#2b8c96"/>
+<g class="mv" clip-path="url(#wc1)"><path fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="1.5" d="M-32 56 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16 V56 h16 V62 h16"><animateTransform attributeName="transform" type="translate" from="0 0" to="32 0" dur="1.8s" repeatCount="indefinite"/></path></g>
+<use class="mv" href="#tr" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.4s" begin="-1.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#tr" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 94"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.4s" begin="-1.2s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="4.59s" begin="-1.2s" repeatCount="indefinite"><mpath href="#tr"/></animateMotion></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="43" y="40" font-size="22" fill="#00F0FF" text-anchor="middle" font-weight="700" filter="url(#glow)">05</text>
+<text x="92" y="30" font-size="22" fill="#ffffff" font-weight="700">Selected projects</text>
+<text x="92" y="50" font-size="11" fill="#8aa6ac">boards, firmware and tooling</text>
+<text x="1155" y="39" font-size="8" fill="#6f9ba2" text-anchor="middle">U</text>
+<text x="1190" y="12" font-size="8" fill="#6f9ba2" text-anchor="end">SEC-05</text>
+</g>
+<rect class="mv" x="-240" y="0" width="240" height="64" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="1440 0" dur="11s" repeatCount="indefinite"/></rect>
+</svg>

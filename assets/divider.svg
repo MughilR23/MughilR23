@@ -1,28 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="presentation" aria-hidden="true">
-  <defs>
-    <filter id="glow" x="-50%" y="-200%" width="200%" height="500%">
-      <feGaussianBlur stdDeviation="2" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <path id="t" fill="none" d="M0 20 H430 L450 10 H750 L770 20 H1200"/>
-  </defs>
-
-  <use href="#t" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round"/>
-
-  <g fill="#0B1315" stroke="#1f6a73" stroke-width="2">
-    <circle cx="450" cy="10" r="3.5"/>
-    <circle cx="750" cy="10" r="3.5"/>
-    <circle cx="600" cy="10" r="3.5"/>
-  </g>
-
-  <use href="#t" fill="none" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14 286" filter="url(#glow)">
-    <animate attributeName="stroke-dashoffset" from="300" to="0" dur="4s" repeatCount="indefinite"/>
-  </use>
-  <use href="#t" fill="none" stroke="#7CFFB2" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="10 290" filter="url(#glow)">
-    <animate attributeName="stroke-dashoffset" from="150" to="-150" dur="5s" repeatCount="indefinite"/>
-  </use>
-
-  <circle cx="600" cy="10" r="2" fill="#00F0FF">
-    <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
-  </circle>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" aria-hidden="true">
+<title>Section divider: PCB trace with test points</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<path id="t" d="M0 20 H380 L396 8 H804 L820 20 H1200" fill="none" pathLength="100"/>
+<path id="u" d="M0 33 H250 L262 27 H520" fill="none" pathLength="100"/>
+<path id="w" d="M1200 33 H950 L938 27 H680" fill="none" pathLength="100"/>
+</defs>
+<rect width="1200" height="40" fill="url(#bg)"/>
+<rect width="1200" height="40" fill="url(#dots)"/>
+<use href="#t" stroke="#0f3a40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#t" stroke="#0f3a40" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#u" stroke="#0c2e33" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#w" stroke="#0c2e33" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#v" x="396" y="8"/>
+<use href="#v" x="804" y="8"/>
+<use href="#v" x="500" y="8"/>
+<use href="#v" x="600" y="8"/>
+<use href="#v" x="700" y="8"/>
+<use href="#smd" x="300" y="20"/>
+<use href="#smd" x="900" y="20"/>
+<use class="mv" href="#t" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="5 95"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="4.0s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#t" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 95"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="4.0s" begin="-0.0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="5.4s" begin="-0.0s" repeatCount="indefinite"><mpath href="#t"/></animateMotion></g>
+<use class="mv" href="#t" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="4 96"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="5.0s" begin="-2.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#t" stroke="#7CFFB2" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 96"><animate attributeName="stroke-dashoffset" from="0" to="100" dur="5.0s" begin="-2.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#u" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="8 92"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.2s" begin="-0.5s" repeatCount="indefinite"/></use>
+<use class="mv" href="#u" stroke="#00F0FF" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="8 92"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.2s" begin="-0.5s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="8 92"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.6s" begin="-1.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w" stroke="#7CFFB2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="8 92"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="3.6s" begin="-1.0s" repeatCount="indefinite"/></use>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="500" y="32" font-size="7" fill="#6f9ba2" text-anchor="middle">TP1</text>
+<text x="600" y="32" font-size="7" fill="#6f9ba2" text-anchor="middle">TP2</text>
+<text x="700" y="32" font-size="7" fill="#6f9ba2" text-anchor="middle">TP3</text>
+</g>
+<circle cx="600" cy="8" r="2" fill="#00F0FF"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" begin="-0s" repeatCount="indefinite"/></circle>
 </svg>

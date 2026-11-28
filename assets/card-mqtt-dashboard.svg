@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 260" width="580" height="260" role="img" aria-label="Project card: Real-time MQTT dashboard. Enter a device ID, then publish and subscribe over WebSocket MQTT through AWS IoT Core.">
+<title>Real-time MQTT dashboard</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<path id="ga" d="M490 72 H534" fill="none" pathLength="100"/>
+<path id="gb" d="M534 84 H490" fill="none" pathLength="100"/>
+<clipPath id="wc1"><rect x="10" y="246" width="560" height="14"/></clipPath>
+</defs>
+<rect width="580" height="260" fill="url(#bg)"/>
+<rect width="580" height="260" fill="url(#dots)"/>
+<ellipse cx="430" cy="90" rx="220" ry="110" fill="url(#halo)"/>
+<rect class="mv" width="580" height="260" fill="url(#dotsm)"/>
+<rect x="1" y="1" width="578" height="258" rx="10" fill="none" stroke="#1f6a73" stroke-width="1.5"/>
+<use href="#ga" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#gb" stroke="#0f3a40" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="28" cy="138" r="3.5" fill="#00F0FF"/>
+<circle cx="28" cy="162" r="3.5" fill="#FFB347"/>
+<rect x="22" y="186" width="44" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="74.4" y="186" width="77" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="159.8" y="186" width="31" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="199.0" y="186" width="84" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="291.0" y="186" width="64" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="456" y="60" width="34" height="34" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="461" y="65" width="24" height="24" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="467" cy="71" r="2" fill="#00F0FF"/>
+<rect x="534" y="60" width="34" height="34" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="539" y="65" width="24" height="24" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="545" cy="71" r="2" fill="#5a8f96"/>
+<use class="mv" href="#ga" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.6s" begin="-0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#ga" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.6s" begin="-0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.16s" begin="-0s" repeatCount="indefinite"><mpath href="#ga"/></animateMotion></g>
+<use class="mv" href="#gb" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.6s" repeatCount="indefinite"/></use>
+<use class="mv" href="#gb" stroke="#7CFFB2" stroke-width="2" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.6s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.43s" begin="-0.6s" repeatCount="indefinite"><mpath href="#gb"/></animateMotion></g>
+<g class="mv" clip-path="url(#wc1)"><path fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="1.2" d="M-14 250 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12"><animateTransform attributeName="transform" type="translate" from="0 0" to="24 0" dur="2.0s" repeatCount="indefinite"/></path></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="22" y="30" font-size="9" fill="#6f9ba2">WEB  /  AWS IoT</text>
+<text x="558" y="31" font-size="11" fill="#7CFFB2" text-anchor="end" font-weight="700">Built</text>
+<text x="22" y="64" font-size="18" fill="#ffffff" font-weight="700">Real-time MQTT dashboard</text>
+<text x="22" y="90" font-size="11.5" fill="#b4c8cc">Enter a device ID, then publish and subscribe</text>
+<text x="22" y="107" font-size="11.5" fill="#b4c8cc">over WebSocket MQTT through AWS IoT Core.</text>
+<text x="42" y="142" font-size="12" fill="#00F0FF" font-weight="700">hosted on S3 + CloudFront, Cognito login</text>
+<text x="42" y="166" font-size="12" fill="#FFB347" font-weight="700">built with AI assistance</text>
+<text x="31" y="202" font-size="11" fill="#d6ecef">MQTT</text>
+<text x="83.4" y="202" font-size="11" fill="#d6ecef">WebSocket</text>
+<text x="168.8" y="202" font-size="11" fill="#d6ecef">S3</text>
+<text x="208.0" y="202" font-size="11" fill="#d6ecef">CloudFront</text>
+<text x="300.0" y="202" font-size="11" fill="#d6ecef">Cognito</text>
+<text x="22" y="240" font-size="9.5" fill="#6f9ba2">the AWS architecture itself was designed by another engineer</text>
+<text x="474" y="84" font-size="12" fill="#ffffff" font-weight="700"></text>
+<text x="552" y="84" font-size="12" fill="#ffffff" font-weight="700"></text>
+<text x="473" y="108" font-size="8" fill="#6f9ba2" text-anchor="middle">web</text>
+<text x="551" y="108" font-size="8" fill="#6f9ba2" text-anchor="middle">AWS</text>
+</g>
+<circle cx="513.0" cy="28" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="-0s" repeatCount="indefinite"/></circle>
+<rect class="mv" x="-200" y="0" width="200" height="260" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="780 0" dur="9s" repeatCount="indefinite"/></rect>
+</svg>

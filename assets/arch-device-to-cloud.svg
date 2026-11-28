@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-label="Device to cloud architecture. Sensors feed an STM32, which talks to an ESP32 gateway, which connects over MQTT to AWS IoT Core, which stores data in DynamoDB and S3, queried with Athena, and serves a WebSocket dashboard hosted on S3 and CloudFront with Cognito.">
+<title>Reference architecture: device to cloud</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<path id="a1" d="M180 140 H200 L210 150 H220" fill="none" pathLength="100"/>
+<path id="a2" d="M180 236 H190 L212 214 H220" fill="none" pathLength="100"/>
+<path id="a3" d="M370 165 H415" fill="none" pathLength="100"/>
+<path id="a4" d="M415 205 H370" fill="none" pathLength="100"/>
+<path id="a5" d="M545 165 H640" fill="none" pathLength="100"/>
+<path id="a6" d="M640 205 H545" fill="none" pathLength="100"/>
+<path id="c1" d="M790 150 H820 L870 100 H900" fill="none" pathLength="100"/>
+<path id="c2" d="M790 190 H900" fill="none" pathLength="100"/>
+<path id="c3" d="M1030 190 H1060" fill="none" pathLength="100"/>
+<path id="w1" d="M700 300 V230" fill="none" pathLength="100"/>
+<path id="w2" d="M730 230 V300" fill="none" pathLength="100"/>
+<path id="w3" d="M900 336 H790" fill="none" pathLength="100"/>
+<path id="w4" d="M1120 372 V408 H715 V372" fill="none" pathLength="100"/>
+</defs>
+<rect width="1200" height="450" fill="url(#bg)"/>
+<rect width="1200" height="450" fill="url(#dots)"/>
+<ellipse cx="600" cy="225" rx="540" ry="210" fill="url(#halo)"/>
+<rect class="mv" width="1200" height="450" fill="url(#dotsm)"/>
+<rect x="20" y="44" width="545" height="360" rx="10" fill="#0d1a1d" fill-opacity="0.55" stroke="#2b8c96" stroke-opacity="0.7" stroke-dasharray="7 5"/>
+<rect x="600" y="44" width="580" height="395" rx="10" fill="#0d1a1d" fill-opacity="0.55" stroke="#1f6a73" stroke-opacity="0.7" stroke-dasharray="7 5"/>
+<use href="#a1" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#a2" stroke="#0c3238" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#a3" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#a4" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#a5" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#a6" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#c1" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#c2" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#c3" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#w1" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#w2" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#w3" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#w4" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M24 430 h28" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/><path d="M214 430 h28" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"/><circle cx="424" cy="430" r="3" fill="#ffffff"/><circle cx="424" cy="430" r="8" fill="#ffffff" fill-opacity="0.15"/>
+<rect x="40" y="104" width="140" height="72" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="45" y="109" width="130" height="62" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="51" cy="115" r="2" fill="#00F0FF"/>
+<rect x="40" y="200" width="140" height="72" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="5 4" filter="url(#shadow)"/>
+<rect x="45" y="205" width="130" height="62" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="51" cy="211" r="2" fill="#00F0FF"/>
+<rect x="220" y="130" width="150" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="225" y="135" width="140" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="231" cy="141" r="2" fill="#00F0FF"/>
+<rect x="415" y="130" width="130" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="420" y="135" width="120" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="426" cy="141" r="2" fill="#00F0FF"/>
+<rect x="640" y="130" width="150" height="100" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="645" y="135" width="140" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="651" cy="141" r="2" fill="#5a8f96"/>
+<rect x="900" y="72" width="130" height="58" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="905" y="77" width="120" height="48" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="911" cy="83" r="2" fill="#5a8f96"/>
+<rect x="900" y="160" width="130" height="58" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="905" y="165" width="120" height="48" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="911" cy="171" r="2" fill="#5a8f96"/>
+<rect x="1060" y="160" width="120" height="58" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1065" y="165" width="110" height="48" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="1071" cy="171" r="2" fill="#5a8f96"/>
+<rect x="640" y="300" width="150" height="72" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="645" y="305" width="140" height="62" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="651" cy="311" r="2" fill="#5a8f96"/>
+<rect x="900" y="300" width="140" height="72" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="905" y="305" width="130" height="62" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="911" cy="311" r="2" fill="#5a8f96"/>
+<rect x="1050" y="300" width="130" height="72" rx="7" fill="#0F1E21" stroke="#5a8f96" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1055" y="305" width="120" height="62" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="1061" cy="311" r="2" fill="#5a8f96"/>
+<use href="#v" x="820" y="150"/>
+<use href="#v" x="870" y="100"/>
+<use href="#v" x="715" y="408"/>
+<use href="#v" x="1120" y="408"/>
+<use class="mv" href="#a1" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a1" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.4s" begin="-0.0s" repeatCount="indefinite"><mpath href="#a1"/></animateMotion></g>
+<use class="mv" href="#a2" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.8s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a2" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.8s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a3" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.3s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a3" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" begin="-0.3s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.2s" begin="-0.3s" repeatCount="indefinite"><mpath href="#a3"/></animateMotion></g>
+<use class="mv" href="#a4" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.0s" begin="-1.1s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a4" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="20 80"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.0s" begin="-1.1s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.6s" begin="-1.1s" repeatCount="indefinite"><mpath href="#a4"/></animateMotion></g>
+<use class="mv" href="#a5" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="16 84"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a5" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 84"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.2s" begin="-0.2s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.8s" begin="-0.2s" repeatCount="indefinite"><mpath href="#a5"/></animateMotion></g>
+<use class="mv" href="#a6" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="16 84"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.4s" begin="-1.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#a6" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="16 84"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.4s" begin="-1.0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="3.0s" begin="-1.0s" repeatCount="indefinite"><mpath href="#a6"/></animateMotion></g>
+<use class="mv" href="#c1" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="12 88"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.4s" begin="-0.3s" repeatCount="indefinite"/></use>
+<use class="mv" href="#c1" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 88"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.4s" begin="-0.3s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="3.0s" begin="-0.3s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></g>
+<use class="mv" href="#c2" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="12 88"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.0s" begin="-0.9s" repeatCount="indefinite"/></use>
+<use class="mv" href="#c2" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 88"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.0s" begin="-0.9s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.6s" begin="-0.9s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></g>
+<use class="mv" href="#c3" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.4s" begin="-0.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#c3" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.4s" begin="-0.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w1" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.9s" begin="-0.4s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w1" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.9s" begin="-0.4s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.4s" begin="-0.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></g>
+<use class="mv" href="#w2" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.1s" begin="-1.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w2" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.1s" begin="-1.2s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.6s" begin="-1.2s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></g>
+<use class="mv" href="#w3" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.3s" begin="-0.6s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w3" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 86"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="2.3s" begin="-0.6s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.8s" begin="-0.6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></g>
+<use class="mv" href="#w4" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="8 92"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="4.2s" begin="-0.2s" repeatCount="indefinite"/></use>
+<use class="mv" href="#w4" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 92"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="4.2s" begin="-0.2s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="5.2s" begin="-0.2s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="24" y="26" font-size="10" fill="#6f9ba2">REFERENCE ARCHITECTURE  /  DEVICE TO CLOUD</text>
+<text x="36" y="64" font-size="10" fill="#6f9ba2">DEVICE  |  board, firmware, device-side connectivity (mine)</text>
+<text x="616" y="64" font-size="10" fill="#6f9ba2">AWS  |  cloud architecture designed by another engineer</text>
+<text x="58" y="128" font-size="12" fill="#ffffff" font-weight="700">Sensors</text>
+<text x="58" y="144" font-size="10" fill="#8aa6ac">water + air</text>
+<text x="58" y="160" font-size="10" fill="#8aa6ac">quality</text>
+<text x="58" y="224" font-size="12" fill="#ffffff" font-weight="700">4-20 mA</text>
+<text x="58" y="240" font-size="10" fill="#8aa6ac">level input</text>
+<text x="58" y="256" font-size="10" fill="#8aa6ac">being added</text>
+<text x="238" y="154" font-size="12" fill="#ffffff" font-weight="700">STM32</text>
+<text x="238" y="170" font-size="10" fill="#8aa6ac">Black Pill board</text>
+<text x="238" y="186" font-size="10" fill="#8aa6ac">aggregator</text>
+<text x="433" y="154" font-size="12" fill="#ffffff" font-weight="700">ESP32</text>
+<text x="433" y="170" font-size="10" fill="#8aa6ac">gateway</text>
+<text x="433" y="186" font-size="10" fill="#8aa6ac">Wi-Fi + MQTT</text>
+<text x="433" y="202" font-size="10" fill="#8aa6ac">OTA</text>
+<text x="658" y="154" font-size="12" fill="#ffffff" font-weight="700">AWS IoT Core</text>
+<text x="658" y="170" font-size="10" fill="#8aa6ac">MQTT broker</text>
+<text x="918" y="96" font-size="12" fill="#ffffff" font-weight="700">DynamoDB</text>
+<text x="918" y="112" font-size="10" fill="#8aa6ac">storage</text>
+<text x="918" y="184" font-size="12" fill="#ffffff" font-weight="700">S3</text>
+<text x="918" y="200" font-size="10" fill="#8aa6ac">storage</text>
+<text x="1078" y="184" font-size="12" fill="#ffffff" font-weight="700">Athena</text>
+<text x="1078" y="200" font-size="10" fill="#8aa6ac">queries S3</text>
+<text x="658" y="324" font-size="12" fill="#ffffff" font-weight="700">Dashboard</text>
+<text x="658" y="340" font-size="10" fill="#8aa6ac">WebSocket MQTT</text>
+<text x="658" y="356" font-size="10" fill="#8aa6ac">device ID entry</text>
+<text x="918" y="324" font-size="12" fill="#ffffff" font-weight="700">CloudFront</text>
+<text x="918" y="340" font-size="10" fill="#8aa6ac">S3 static site</text>
+<text x="1068" y="324" font-size="12" fill="#ffffff" font-weight="700">Cognito</text>
+<text x="1068" y="340" font-size="10" fill="#8aa6ac">user + policy</text>
+<text x="200" y="132" font-size="8" fill="#6f9ba2" text-anchor="middle">Modbus</text>
+<text x="392" y="158" font-size="8" fill="#6f9ba2" text-anchor="middle">link</text>
+<text x="592" y="157" font-size="8" fill="#6f9ba2" text-anchor="middle">uplink</text>
+<text x="592" y="222" font-size="8" fill="#6f9ba2" text-anchor="middle">downlink</text>
+<text x="694" y="270" font-size="8" fill="#6f9ba2" text-anchor="end">publish</text>
+<text x="736" y="270" font-size="8" fill="#6f9ba2">subscribe</text>
+<text x="900" y="403" font-size="8" fill="#6f9ba2" text-anchor="middle">credentials</text>
+<text x="845" y="328" font-size="8" fill="#6f9ba2" text-anchor="middle">page</text>
+<text x="40" y="312" font-size="10.5" fill="#8aa6ac">board v1: through-hole + plug-in modules</text>
+<text x="40" y="332" font-size="10.5" fill="#8aa6ac">next rev: SMD, STM32G474 + ESP32-S3</text>
+<text x="40" y="352" font-size="10.5" fill="#8aa6ac">OTA: ESP32 done / STM32 + ESP32 planned</text>
+<text x="60" y="433.5" font-size="10" fill="#6f9ba2">inbound / command</text>
+<text x="250" y="433.5" font-size="10" fill="#6f9ba2">outbound / telemetry</text>
+<text x="438" y="433.5" font-size="10" fill="#6f9ba2">data packet</text>
+</g>
+<circle cx="166" cy="116" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" begin="-0s" repeatCount="indefinite"/></circle>
+<circle cx="166" cy="212" r="3.2" fill="#FFB347"><animate attributeName="opacity" values="1;0.2;1" dur="2.4s" begin="-0.5s" repeatCount="indefinite"/></circle>
+<circle cx="356" cy="142" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.5s" begin="-0.3s" repeatCount="indefinite"/></circle>
+<circle cx="531" cy="142" r="3.2" fill="#00F0FF"><animate attributeName="opacity" values="1;0.2;1" dur="1.3s" begin="-0.8s" repeatCount="indefinite"/></circle>
+<circle cx="776" cy="142" r="3.2" fill="#00F0FF"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="-0.2s" repeatCount="indefinite"/></circle>
+<circle cx="776" cy="312" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.9s" begin="-0.4s" repeatCount="indefinite"/></circle>
+<rect class="mv" x="-300" y="0" width="300" height="450" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="1500 0" dur="10s" repeatCount="indefinite"/></rect>
+</svg>

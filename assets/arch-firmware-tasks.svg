@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 448" width="1200" height="448" role="img" aria-label="Firmware architecture. A sensor acquisition task writes into a queue, a data sending task reads the queue and publishes over MQTT. A FreeRTOS kernel scheduler runs both. ESP32 OTA is implemented, STM32 plus ESP32 OTA is planned.">
+<title>Firmware architecture: FreeRTOS tasks and queue</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<path id="f1" d="M170 120 H215" fill="none" pathLength="100"/>
+<path id="f2" d="M405 120 H470" fill="none" pathLength="100"/>
+<path id="f3" d="M690 120 H755" fill="none" pathLength="100"/>
+<path id="f4" d="M945 120 H1000" fill="none" pathLength="100"/>
+<clipPath id="wc1"><rect x="420" y="209" width="728" height="26"/></clipPath>
+</defs>
+<rect width="1200" height="448" fill="url(#bg)"/>
+<rect width="1200" height="448" fill="url(#dots)"/>
+<ellipse cx="600" cy="215" rx="540" ry="200" fill="url(#halo)"/>
+<rect class="mv" width="1200" height="448" fill="url(#dotsm)"/>
+<use href="#f1" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#f2" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#f3" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#f4" stroke="#0f3a40" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M310 170 V204 M860 170 V204 M110 170 V204" stroke="#0f3a40" stroke-width="2"/>
+<rect x="40" y="262" width="730" height="150" rx="10" fill="#0d1a1d" fill-opacity="0.55" stroke="#1f6a73" stroke-opacity="0.7" stroke-dasharray="7 5"/>
+<clipPath id="tlclip"><rect x="140" y="288" width="620" height="112"/></clipPath>
+<path d="M140 322 H760" stroke="#0f3a40" stroke-width="1"/>
+<path d="M140 356 H760" stroke="#0f3a40" stroke-width="1"/>
+<path d="M140 390 H760" stroke="#0f3a40" stroke-width="1"/>
+<path d="M450 290 V398" stroke="#1f6a73" stroke-dasharray="3 4"/>
+<path d="M24 434 h28" stroke="#00F0FF" stroke-width="3" stroke-linecap="round"/><path d="M214 434 h28" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round"/><circle cx="424" cy="434" r="3" fill="#ffffff"/><circle cx="424" cy="434" r="8" fill="#ffffff" fill-opacity="0.15"/>
+<rect x="40" y="70" width="130" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="45" y="75" width="120" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="51" cy="81" r="2" fill="#00F0FF"/>
+<rect x="215" y="70" width="190" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="220" y="75" width="180" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="226" cy="81" r="2" fill="#00F0FF"/>
+<rect x="470" y="70" width="220" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="475" y="75" width="210" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="481" cy="81" r="2" fill="#00F0FF"/>
+<rect x="755" y="70" width="190" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="760" y="75" width="180" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="766" cy="81" r="2" fill="#00F0FF"/>
+<rect x="1000" y="70" width="160" height="100" rx="7" fill="#0F1E21" stroke="#00F0FF" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="1005" y="75" width="150" height="90" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="1011" cy="81" r="2" fill="#00F0FF"/>
+<rect x="484" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="509" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="534" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="559" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="584" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="609" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="634" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="659" y="134" width="21" height="24" rx="3" fill="none" stroke="#1f6a73" stroke-width="1.4"/>
+<rect x="40" y="204" width="1120" height="36" rx="6" fill="#0F1E21" stroke="#1f6a73" stroke-width="1.4"/>
+<use href="#v" x="310" y="170"/>
+<use href="#v" x="860" y="170"/>
+<rect x="800" y="262" width="360" height="66" rx="7" fill="#0F1E21" stroke="#7CFFB2" stroke-opacity="0.8" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="805" y="267" width="350" height="56" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="811" cy="273" r="2" fill="#7CFFB2"/>
+<rect x="800" y="346" width="360" height="66" rx="7" fill="#0F1E21" stroke="#FFB347" stroke-opacity="0.8" stroke-width="1.5" stroke-dasharray="5 4" filter="url(#shadow)"/>
+<rect x="805" y="351" width="350" height="56" rx="4" fill="none" stroke="#1f6a73" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+<circle cx="811" cy="357" r="2" fill="#FFB347"/>
+<use class="mv" href="#f1" stroke="#00F0FF" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.6s" begin="-0.0s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f1" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.6s" begin="-0.0s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#00F0FF" fill-opacity="0.2"/><circle r="5" fill="#00F0FF" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.2s" begin="-0.0s" repeatCount="indefinite"><mpath href="#f1"/></animateMotion></g>
+<use class="mv" href="#f2" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.7s" begin="-0.4s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f2" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.7s" begin="-0.4s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.4s" begin="-0.4s" repeatCount="indefinite"><mpath href="#f2"/></animateMotion></g>
+<use class="mv" href="#f3" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.7s" begin="-0.9s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f3" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="24 76"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.7s" begin="-0.9s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.4s" begin="-0.9s" repeatCount="indefinite"><mpath href="#f3"/></animateMotion></g>
+<use class="mv" href="#f4" stroke="#7CFFB2" stroke-opacity="0.22" stroke-width="9" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.5s" begin="-0.3s" repeatCount="indefinite"/></use>
+<use class="mv" href="#f4" stroke="#7CFFB2" stroke-width="3" stroke-linecap="round" stroke-dasharray="30 70"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.5s" begin="-0.3s" repeatCount="indefinite"/></use>
+<g class="mv"><circle r="9" fill="#7CFFB2" fill-opacity="0.2"/><circle r="5" fill="#7CFFB2" fill-opacity="0.35"/><circle r="3" fill="#ffffff"/><animateMotion dur="2.1s" begin="-0.3s" repeatCount="indefinite"><mpath href="#f4"/></animateMotion></g>
+<rect class="mv" x="486" y="136" width="17" height="20" rx="2" fill="#7CFFB2" fill-opacity="0.7"><animate attributeName="x" values="486;661" dur="4.5s" begin="-0s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur="4.5s" begin="-0s" repeatCount="indefinite"/></rect>
+<rect class="mv" x="486" y="136" width="17" height="20" rx="2" fill="#7CFFB2" fill-opacity="0.7"><animate attributeName="x" values="486;661" dur="4.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur="4.5s" begin="-1.5s" repeatCount="indefinite"/></rect>
+<rect class="mv" x="486" y="136" width="17" height="20" rx="2" fill="#7CFFB2" fill-opacity="0.7"><animate attributeName="x" values="486;661" dur="4.5s" begin="-3.0s" repeatCount="indefinite"/><animate attributeName="fill-opacity" values="0;0.8;0.8;0" keyTimes="0;0.1;0.9;1" dur="4.5s" begin="-3.0s" repeatCount="indefinite"/></rect>
+<g class="mv" clip-path="url(#wc1)"><path fill="none" stroke="#00F0FF" stroke-opacity="0.4" stroke-width="2" d="M392 213 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14 V213 h14 V231 h14"><animateTransform attributeName="transform" type="translate" from="0 0" to="28 0" dur="2.4s" repeatCount="indefinite"/></path></g>
+<g class="mv" clip-path="url(#tlclip)"><g><rect x="140" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="260" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="380" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="500" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="620" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="740" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="860" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="980" y="304" width="26" height="16" rx="3" fill="#00F0FF" fill-opacity="0.55"/><rect x="174" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="294" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="414" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="534" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="654" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="774" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="894" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="1014" y="338" width="44" height="16" rx="3" fill="#7CFFB2" fill-opacity="0.55"/><rect x="224" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="344" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="464" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="584" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="704" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="824" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="944" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><rect x="1064" y="372" width="36" height="16" rx="3" fill="#17353b" fill-opacity="1"/><animateTransform attributeName="transform" type="translate" from="0 0" to="-120 0" dur="4s" repeatCount="indefinite"/></g></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="24" y="26" font-size="10" fill="#6f9ba2">FIRMWARE ARCHITECTURE  /  FREERTOS TASKS + QUEUE</text>
+<text x="58" y="94" font-size="12" fill="#ffffff" font-weight="700">Sensors</text>
+<text x="58" y="110" font-size="10" fill="#8aa6ac">inputs</text>
+<text x="233" y="94" font-size="12" fill="#ffffff" font-weight="700">Task: acquire</text>
+<text x="233" y="110" font-size="10" fill="#8aa6ac">reads sensors</text>
+<text x="233" y="126" font-size="10" fill="#8aa6ac">writes to queue</text>
+<text x="488" y="94" font-size="12" fill="#ffffff" font-weight="700">Queue</text>
+<text x="488" y="110" font-size="10" fill="#8aa6ac">decouples acquire</text>
+<text x="488" y="126" font-size="10" fill="#8aa6ac">from send</text>
+<text x="773" y="94" font-size="12" fill="#ffffff" font-weight="700">Task: send</text>
+<text x="773" y="110" font-size="10" fill="#8aa6ac">reads queue</text>
+<text x="773" y="126" font-size="10" fill="#8aa6ac">publishes over MQTT</text>
+<text x="1018" y="94" font-size="12" fill="#ffffff" font-weight="700">MQTT client</text>
+<text x="1018" y="110" font-size="10" fill="#8aa6ac">Wi-Fi link</text>
+<text x="1018" y="126" font-size="10" fill="#8aa6ac">to AWS IoT Core</text>
+<text x="582" y="186" font-size="8" fill="#6f9ba2" text-anchor="middle">cells are illustrative</text>
+<text x="56" y="227" font-size="11" fill="#ffffff" font-weight="700">FreeRTOS kernel  /  scheduler + tick</text>
+<text x="56" y="282" font-size="10" fill="#6f9ba2">TASK TIMELINE  (illustrative, not measured)</text>
+<text x="56" y="317" font-size="10" fill="#8aa6ac">acquire</text>
+<text x="56" y="351" font-size="10" fill="#8aa6ac">send</text>
+<text x="56" y="385" font-size="10" fill="#8aa6ac">idle</text>
+<text x="456" y="298" font-size="8" fill="#6f9ba2">now</text>
+<text x="818" y="286" font-size="12" fill="#ffffff" font-weight="700">ESP32 OTA</text>
+<text x="818" y="302" font-size="10" fill="#8aa6ac">implemented</text>
+<text x="818" y="370" font-size="12" fill="#ffffff" font-weight="700">STM32 + ESP32 OTA</text>
+<text x="818" y="386" font-size="10" fill="#8aa6ac">planned</text>
+<text x="60" y="437.5" font-size="10" fill="#6f9ba2">inbound / command</text>
+<text x="250" y="437.5" font-size="10" fill="#6f9ba2">outbound / telemetry</text>
+<text x="438" y="437.5" font-size="10" fill="#6f9ba2">data packet</text>
+</g>
+<circle cx="156" cy="82" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.7s" begin="-0s" repeatCount="indefinite"/></circle>
+<circle cx="391" cy="82" r="3.2" fill="#00F0FF"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" begin="-0.2s" repeatCount="indefinite"/></circle>
+<circle cx="931" cy="82" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="-0.5s" repeatCount="indefinite"/></circle>
+<circle cx="1146" cy="82" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="2.0s" begin="-0.9s" repeatCount="indefinite"/></circle>
+<circle cx="1146" cy="274" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="2.2s" begin="-0s" repeatCount="indefinite"/></circle>
+<circle cx="1146" cy="358" r="3.2" fill="#FFB347"><animate attributeName="opacity" values="1;0.2;1" dur="2.6s" begin="-0.7s" repeatCount="indefinite"/></circle>
+<rect class="mv" x="-300" y="0" width="300" height="448" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="1500 0" dur="11s" repeatCount="indefinite"/></rect>
+</svg>

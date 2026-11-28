@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 260" width="580" height="260" role="img" aria-label="Project card: ModbusPoll Pro. Browser-based Modbus poll tool: HTML frontend and a Python WebSocket backend on pymodbus.">
+<title>ModbusPoll Pro</title>
+<style>@media (prefers-reduced-motion: reduce){.mv{display:none}}</style>
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#17353b"/></pattern>
+<pattern id="dotsm" width="96" height="96" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.7" fill="#00F0FF" fill-opacity="0.4"/><animateTransform attributeName="patternTransform" type="translate" from="0 0" to="96 0" dur="18s" repeatCount="indefinite"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1315"/><stop offset="1" stop-color="#0a1c20"/></linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00F0FF" stop-opacity="0"/><stop offset="0.5" stop-color="#00F0FF" stop-opacity="0.08"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></linearGradient>
+<radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#00F0FF" stop-opacity="0.15"/><stop offset="1" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-10%" y="-10%" width="120%" height="135%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.55"/></filter>
+<g id="v"><circle r="3" fill="#0B1315" stroke="#1f6a73" stroke-width="1.4"/><circle r="0.9" fill="#1f6a73"/></g>
+<g id="smd"><rect x="-7" y="-4" width="14" height="8" rx="1" fill="#10262a" stroke="#1f6a73"/><rect x="-7" y="-4" width="3.5" height="8" fill="#2b8c96"/><rect x="3.5" y="-4" width="3.5" height="8" fill="#2b8c96"/></g>
+<clipPath id="pc1"><rect x="462" y="46" width="100" height="70"/></clipPath>
+<clipPath id="wc2"><rect x="10" y="246" width="560" height="14"/></clipPath>
+</defs>
+<rect width="580" height="260" fill="url(#bg)"/>
+<rect width="580" height="260" fill="url(#dots)"/>
+<ellipse cx="430" cy="90" rx="220" ry="110" fill="url(#halo)"/>
+<rect class="mv" width="580" height="260" fill="url(#dotsm)"/>
+<rect x="1" y="1" width="578" height="258" rx="10" fill="none" stroke="#1f6a73" stroke-width="1.5"/>
+<circle cx="28" cy="138" r="3.5" fill="#00F0FF"/>
+<rect x="22" y="186" width="58" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="87.6" y="186" width="71" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="166.39999999999998" y="186" width="77" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="251.79999999999998" y="186" width="44" height="24" rx="5" fill="#0F1E21" stroke="#1f6a73"/>
+<rect x="462" y="46" width="100" height="11" rx="2" fill="#0F1E21" stroke="#1f6a73"/><rect x="468" y="50" width="30" height="3" fill="#2b8c96"/>
+<rect x="462" y="60" width="100" height="11" rx="2" fill="#0F1E21" stroke="#1f6a73"/><rect x="468" y="64" width="47" height="3" fill="#2b8c96"/>
+<rect x="462" y="74" width="100" height="11" rx="2" fill="#0F1E21" stroke="#1f6a73"/><rect x="468" y="78" width="64" height="3" fill="#2b8c96"/>
+<rect x="462" y="88" width="100" height="11" rx="2" fill="#0F1E21" stroke="#1f6a73"/><rect x="468" y="92" width="41" height="3" fill="#2b8c96"/>
+<rect x="462" y="102" width="100" height="11" rx="2" fill="#0F1E21" stroke="#1f6a73"/><rect x="468" y="106" width="58" height="3" fill="#2b8c96"/>
+<g class="mv" clip-path="url(#pc1)"><rect x="462" y="46" width="100" height="11" rx="2" fill="#00F0FF" fill-opacity="0.3"><animate attributeName="y" values="46;102;46" dur="3.6s" repeatCount="indefinite"/></rect></g>
+<g class="mv" clip-path="url(#wc2)"><path fill="none" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="1.2" d="M-14 250 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12 V250 h12 V256 h12"><animateTransform attributeName="transform" type="translate" from="0 0" to="24 0" dur="2.0s" repeatCount="indefinite"/></path></g>
+<g font-family="'JetBrains Mono','Fira Code','Consolas','Courier New',monospace">
+<text x="22" y="30" font-size="9" fill="#6f9ba2">TOOL  /  PYTHON</text>
+<text x="558" y="31" font-size="11" fill="#7CFFB2" text-anchor="end" font-weight="700">Built</text>
+<text x="22" y="64" font-size="18" fill="#ffffff" font-weight="700">ModbusPoll Pro</text>
+<text x="22" y="90" font-size="11.5" fill="#b4c8cc">Browser-based Modbus poll tool: HTML frontend</text>
+<text x="22" y="107" font-size="11.5" fill="#b4c8cc">and a Python WebSocket backend on pymodbus.</text>
+<text x="42" y="142" font-size="12" fill="#00F0FF" font-weight="700">poll registers from a browser tab</text>
+<text x="31" y="202" font-size="11" fill="#d6ecef">Python</text>
+<text x="96.6" y="202" font-size="11" fill="#d6ecef">pymodbus</text>
+<text x="175.39999999999998" y="202" font-size="11" fill="#d6ecef">WebSocket</text>
+<text x="260.79999999999995" y="202" font-size="11" fill="#d6ecef">HTML</text>
+<text x="22" y="240" font-size="9.5" fill="#6f9ba2">[ADD: what it replaced or how you use it]</text>
+</g>
+<circle cx="513.0" cy="28" r="3.2" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.6s" begin="-0s" repeatCount="indefinite"/></circle>
+<rect class="mv" x="-200" y="0" width="200" height="260" fill="url(#sweep)"><animateTransform attributeName="transform" type="translate" from="0 0" to="780 0" dur="9s" repeatCount="indefinite"/></rect>
+</svg>

@@ -2,9 +2,7 @@
 
 <img src="assets/banner.svg" width="100%" alt="Mughil R, Embedded and IoT Systems Engineer. Animated PCB banner with signals flowing into an MCU.">
 
-**Embedded & IoT engineer. Coimbatore, India.**
-I design the board, write the firmware and own the device-side connectivity.
-Looking for a full-time Embedded / IoT Engineer role.
+<img src="assets/intro.svg" width="100%" alt="Introduction. A binary-character portrait beside a terminal that types: Mughil R, Embedded and IoT Engineer, Coimbatore, India. I design the board, write the firmware and own the device-side connectivity. My controller board runs in 29 deployed units, with 20 more built, tested and ready to ship. Looking for a full-time Embedded / IoT Engineer role.">
 
 [mughilr23@gmail.com](mailto:mughilr23@gmail.com) &nbsp;|&nbsp; [LinkedIn](https://linkedin.com/in/mughil-r/) &nbsp;|&nbsp; [GitHub](https://github.com/MughilR23)
 
